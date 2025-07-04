@@ -53,7 +53,7 @@ export default function BlogPage() {
               </span>
             </h2>
             <div className="space-y-6 text-gray-300 text-lg leading-relaxed">
-              <p>Let me start with something we've all seen - and probably laughed at a few times too.</p>
+              <p>{"Let me start with something we've all seen - and probably laughed at a few times too."}</p>
               <div className="my-12 flex justify-center">
                 <Image
                   src="/plan-vs-reality.png"
@@ -69,11 +69,12 @@ export default function BlogPage() {
               </p>
               <p>But the reality? It looks more like what we see on the right.</p>
               <p>
-                It's chaotic. People are falling into holes, riding uphill, rerouting around roadblocks - all just
-                trying to reach that mythical final version.
+                {
+                  "It's chaotic. People are falling into holes, riding uphill, rerouting around roadblocks - all just trying to reach that mythical final version."
+                }
               </p>
               <p className="text-xl font-semibold text-white">
-                This isn't just a meme. It's a real reflection of how work actually happens.
+                {"This isn't just a meme. It's a real reflection of how work actually happens."}
               </p>
             </div>
           </section>
@@ -86,7 +87,7 @@ export default function BlogPage() {
               </span>
             </h2>
             <div className="space-y-6 text-gray-300 text-lg leading-relaxed">
-              <p>So let's break this down - how work flows in every organization.</p>
+              <p>{"So let's break this down - how work flows in every organization."}</p>
 
               <div className="bg-gray-900/30 rounded-lg p-6 backdrop-blur-sm">
                 <p>
@@ -125,8 +126,9 @@ export default function BlogPage() {
               </div>
 
               <p>
-                Why? Because the execution layer gets messy. Data isn't updated. Multiple tools create multiple sources
-                of truth. Visibility is lost. The link between strategy and execution - it breaks down.
+                {
+                  "Why? Because the execution layer gets messy. Data isn't updated. Multiple tools create multiple sources of truth. Visibility is lost. The link between strategy and execution - it breaks down."
+                }
               </p>
 
               <div className="text-center py-8">
@@ -161,9 +163,9 @@ export default function BlogPage() {
 
               <div className="bg-gray-900/30 rounded-lg p-6 backdrop-blur-sm">
                 <p>
-                  But here's the problem: the more tools you have, the harder it becomes to stitch together a clear
-                  picture. Teams end up spending countless hours just trying to connect the dots - mapping updates,
-                  syncing statuses, formatting reports - all to build some form of a 'single source of truth.'
+                  {
+                    "But here's the problem: the more tools you have, the harder it becomes to stitch together a clear picture. Teams end up spending countless hours just trying to connect the dots - mapping updates, syncing statuses, formatting reports - all to build some form of a 'single source of truth.'"
+                  }
                 </p>
               </div>
 
@@ -181,17 +183,18 @@ export default function BlogPage() {
 
               <div className="bg-yellow-900/20 border border-yellow-500/30 rounded-lg p-6">
                 <p className="text-yellow-300">
-                  <strong>We call this alignment - but in reality, it's just an illusion of alignment.</strong>
+                  <strong>{"We call this alignment - but in reality, it's just an illusion of alignment."}</strong>
                 </p>
                 <ul className="mt-4 space-y-2 list-disc list-inside">
-                  <li>We're working on stale data.</li>
+                  <li>{"We're working on stale data."}</li>
                   <li>We rely on gut feel over real-time progress.</li>
                   <li>
-                    And we accept vague phrases like 'almost done', 'we're tracking well', '70% complete' - without any
-                    baseline to compare it to.
+                    {
+                      "And we accept vague phrases like 'almost done', 'we're tracking well', '70% complete' - without any baseline to compare it to."
+                    }
                   </li>
                 </ul>
-                <p className="mt-4">This illusion is comforting - but it's fragile, misleading, and expensive.</p>
+                <p className="mt-4">{"This illusion is comforting - but it's fragile, misleading, and expensive."}</p>
               </div>
               <div className="my-12 flex justify-center">
                 <Image
@@ -209,13 +212,14 @@ export default function BlogPage() {
           <section className="mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-6 text-center">
               <span className="bg-gradient-to-r from-green-400 to-cyan-400 bg-clip-text text-transparent">
-                McKinsey's "best-in-class" benchmark
+                {'McKinsey\'s "best-in-class" benchmark'}
               </span>
             </h2>
             <div className="text-center mb-8">
               <p className="text-gray-300 text-lg">
-                McKinsey's 2024 tech-productivity study found that high-performer IT orgs free up ≈ 30% of their total
-                IT spend through better engineering practices, automation, and tighter cross-functional ways of working
+                {
+                  "McKinsey's 2024 tech-productivity study found that high-performer IT orgs free up ≈ 30% of their total IT spend through better engineering practices, automation, and tighter cross-functional ways of working"
+                }
               </p>
             </div>
 
@@ -250,7 +254,7 @@ export default function BlogPage() {
               </span>
             </h2>
             <div className="space-y-6 text-gray-300 text-lg leading-relaxed">
-              <p>Let's understand this using a human body analogy.</p>
+              <p>{"Let's understand this using a human body analogy."}</p>
               <p>
                 <strong className="text-white">Think of your organization as a human body.</strong>
               </p>
@@ -259,23 +263,27 @@ export default function BlogPage() {
                 <div className="bg-blue-900/20 border border-blue-500/30 rounded-lg p-6">
                   <h3 className="text-xl font-bold text-blue-400 mb-3">The Muscles</h3>
                   <p className="text-sm">
-                    Jira, ClickUp, Linear, Plane - strong, powerful tools built to execute. They know how to move when
-                    told but don't know why.
+                    {
+                      "Jira, ClickUp, Linear, Plane - strong, powerful tools built to execute. They know how to move when told but don't know why."
+                    }
                   </p>
                 </div>
 
                 <div className="bg-green-900/20 border border-green-500/30 rounded-lg p-6">
                   <h3 className="text-xl font-bold text-green-400 mb-3">The Nerves</h3>
                   <p className="text-sm">
-                    Glean - brilliant at sensing and delivering information. But not wired to act on that information.
+                    {
+                      "Glean - brilliant at sensing and delivering information. But not wired to act on that information."
+                    }
                   </p>
                 </div>
 
                 <div className="bg-orange-900/20 border border-orange-500/30 rounded-lg p-6">
                   <h3 className="text-xl font-bold text-orange-400 mb-3">The Reflexes</h3>
                   <p className="text-sm">
-                    Zapier, Workato, Relevance AI - automate tasks and respond to inputs. Fast and repeatable, but don't
-                    ask why.
+                    {
+                      "Zapier, Workato, Relevance AI - automate tasks and respond to inputs. Fast and repeatable, but don't ask why."
+                    }
                   </p>
                 </div>
               </div>
@@ -290,27 +298,31 @@ export default function BlogPage() {
               </div>
 
               <div className="bg-purple-900/20 border border-purple-500/30 rounded-lg p-8">
-                <h3 className="text-2xl font-bold text-purple-400 mb-4">What's Missing: The Cerebral Cortex</h3>
+                <h3 className="text-2xl font-bold text-purple-400 mb-4">{"What's Missing: The Cerebral Cortex"}</h3>
                 <p>
-                  In a human body, the cortex gives you consciousness, context, and coordination. It connects what you
-                  see, to what you do, to why you're doing it.
+                  {
+                    "In a human body, the cortex gives you consciousness, context, and coordination. It connects what you see, to what you do, to why you're doing it."
+                  }
                 </p>
                 <p className="mt-4">
-                  <strong className="text-white">In our organizational analogy, this cortex doesn't exist yet.</strong>
+                  <strong className="text-white">
+                    {"In our organizational analogy, this cortex doesn't exist yet."}
+                  </strong>
                 </p>
                 <p className="mt-4">
-                  We have powerful systems doing isolated tasks, but we don't have context stitching - no system that
-                  connects a PRD to a developer's code to QA testing to the final deployment and its real-world impact.
+                  {
+                    "We have powerful systems doing isolated tasks, but we don't have context stitching - no system that connects a PRD to a developer's code to QA testing to the final deployment and its real-world impact."
+                  }
                 </p>
                 <p className="mt-4 text-xl font-semibold text-purple-300">
-                  We can search, we can automate, we can execute - but we can't connect.
+                  {"We can search, we can automate, we can execute - but we can't connect."}
                 </p>
               </div>
 
               <div className="text-center py-8">
                 <p className="text-2xl font-bold">
                   <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
-                    That's the opportunity. To be the cortex.
+                    {"That's the opportunity. To be the cortex."}
                   </span>
                 </p>
               </div>
@@ -341,7 +353,7 @@ export default function BlogPage() {
                   </li>
                 </ul>
                 <p className="text-yellow-300 mt-4 font-semibold">
-                  If we don't fix this, any automation or intelligence we build on top will be unreliable.
+                  {"If we don't fix this, any automation or intelligence we build on top will be unreliable."}
                 </p>
               </div>
 
@@ -360,8 +372,9 @@ export default function BlogPage() {
                   <li>No more waiting for sync meetings or status updates.</li>
                 </ul>
                 <p className="text-purple-300 mt-4 font-semibold">
-                  This is the nervous system part - where signals flow automatically and the body (your org) responds
-                  without delay.
+                  {
+                    "This is the nervous system part - where signals flow automatically and the body (your org) responds without delay."
+                  }
                 </p>
               </div>
 
@@ -379,7 +392,9 @@ export default function BlogPage() {
                   </li>
                 </ul>
                 <p className="text-green-300 mt-4 font-semibold">
-                  You're no longer stuck in reactive firefighting mode. You're delivering proactively and strategically.
+                  {
+                    "You're no longer stuck in reactive firefighting mode. You're delivering proactively and strategically."
+                  }
                 </p>
               </div>
             </div>
@@ -415,7 +430,7 @@ export default function BlogPage() {
                   </div>
                   <ul className="space-y-2 text-gray-300 text-sm list-disc list-inside">
                     <li>Operates at the very bottom of the org - where day-to-day execution happens</li>
-                    <li>Constantly scans for rotting tickets, duplicate work, or blockers that no one's noticed</li>
+                    <li>{"Constantly scans for rotting tickets, duplicate work, or blockers that no one's noticed"}</li>
                     <li>Think of Scout as a co-pilot for every individual contributor</li>
                   </ul>
                 </div>
@@ -461,19 +476,22 @@ export default function BlogPage() {
               </span>
             </h2>
             <div className="space-y-6 text-gray-300 text-lg leading-relaxed">
-              <p>So here's something we have been very careful about while designing CortexWork</p>
+              <p>{"So here's something we have been very careful about while designing CortexWork"}</p>
               <p>
-                <strong className="text-white">CortexWork doesn't ask your team to change anything</strong> - no new
+                <strong className="text-white">{"CortexWork doesn't ask your team to change anything"}</strong> - no new
                 tools, no new habits, no new dashboards to learn.
               </p>
-              <p className="text-xl font-semibold text-cyan-300">It's invisible by design - and that's intentional.</p>
+              <p className="text-xl font-semibold text-cyan-300">
+                {"It's invisible by design - and that's intentional."}
+              </p>
 
               <div className="grid md:grid-cols-3 gap-6 my-8">
                 <div className="bg-gray-900/30 rounded-lg p-6 backdrop-blur-sm">
                   <h3 className="text-xl font-bold text-green-400 mb-3">Zero behavioral change</h3>
                   <p className="text-sm">
-                    Your ICs, PMs, and execs keep working the way they already do. We don't expect them to adapt to
-                    Cortex. Cortex adapts to them.
+                    {
+                      "Your ICs, PMs, and execs keep working the way they already do. We don't expect them to adapt to Cortex. Cortex adapts to them."
+                    }
                   </p>
                 </div>
 
@@ -495,14 +513,16 @@ export default function BlogPage() {
               </div>
 
               <div className="bg-gradient-to-r from-cyan-900/20 to-purple-900/20 border border-cyan-500/30 rounded-lg p-8 text-center">
-                <p className="text-xl font-semibold text-cyan-300 mb-4">That's why we say:</p>
+                <p className="text-xl font-semibold text-cyan-300 mb-4">{"That's why we say:"}</p>
                 <p className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                  It fits so seamlessly, you'll forget it's even there... but you'll feel the difference - every single
-                  day.
+                  {
+                    "It fits so seamlessly, you'll forget it's even there... but you'll feel the difference - every single day."
+                  }
                 </p>
                 <p className="text-gray-300 mt-4">
-                  Because for the first time, work starts to feel smoother, cleaner, and less chaotic - without you even
-                  realizing why.
+                  {
+                    "Because for the first time, work starts to feel smoother, cleaner, and less chaotic - without you even realizing why."
+                  }
                 </p>
               </div>
             </div>
@@ -520,11 +540,11 @@ export default function BlogPage() {
                 <p>The world has too many dashboards and too little clarity.</p>
                 <p>
                   <strong className="text-white">
-                    We're not just visualizing broken data - we're fixing it at the source.
+                    {"We're not just visualizing broken data - we're fixing it at the source."}
                   </strong>
                 </p>
                 <p>By connecting fragmented work systems, we turn chaos into clarity, and data into decisions.</p>
-                <p>In a world drowning in tools, we're the one that makes sense of them all.</p>
+                <p>{"In a world drowning in tools, we're the one that makes sense of them all."}</p>
 
                 <div className="pt-8">
                   <p className="text-2xl font-bold text-white mb-4">The real question is:</p>
