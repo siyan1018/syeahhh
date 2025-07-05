@@ -356,7 +356,7 @@ export default function LandingPage() {
 
             <div className="flex items-center space-x-6">
               <Link href="#" className="text-gray-400 hover:text-white transition-colors">
-                Privacy Policy
+                &nbsp; Privacy Policy
               </Link>
               <Link href="#" className="text-gray-400 hover:text-white transition-colors">
                 Terms of Use

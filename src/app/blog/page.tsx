@@ -131,11 +131,11 @@ export default function BlogPage() {
                 }
               </p>
 
-              <div className="text-center py-8">
+              {/* <div className="text-center py-8">
                 <span className="text-4xl font-bold bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">
                   83% of strategies fail due to execution leaks
                 </span>
-              </div>
+              </div> */}
             </div>
           </section>
 
@@ -161,13 +161,21 @@ export default function BlogPage() {
                 together.
               </p>
 
-              <div className="bg-gray-900/30 rounded-lg p-6 backdrop-blur-sm">
+              <div className="bg-red-900/20 border border-red-500/30 rounded-lg p-6">
+                <p className="text-red-300">
+                  But here's the problem: the more tools you have, the harder it becomes to stitch together a clear picture. 
+                  Teams end up spending countless hours just trying to connect the dots - mapping updates, syncing statuses, 
+                  formatting reports - all to build some form of a 'single source of truth.
+                </p>
+              </div>
+
+              {/* <div className="bg-gray-900/30 rounded-lg p-6 backdrop-blur-sm">
                 <p>
                   {
                     "But here's the problem: the more tools you have, the harder it becomes to stitch together a clear picture. Teams end up spending countless hours just trying to connect the dots - mapping updates, syncing statuses, formatting reports - all to build some form of a 'single source of truth.'"
                   }
                 </p>
-              </div>
+              </div> */}
 
               <p>
                 And how do we try to solve this? By throwing people at the problem. For every 30–50 engineers or
@@ -180,6 +188,15 @@ export default function BlogPage() {
                 we know it, we're stuck in an infinite loop of meetings to prep for meetings, which are prepping for
                 even more meetings.
               </p>
+              <div className="my-12 flex justify-center">
+                <Image
+                  src="/illusion-alignment.png"
+                  alt="The Illusion of Alignment - Multiple tools creating chaos"
+                  width={800}
+                  height={400}
+                  className="rounded-lg"
+                />
+              </div>
 
               <div className="bg-yellow-900/20 border border-yellow-500/30 rounded-lg p-6">
                 <p className="text-yellow-300">
@@ -196,26 +213,18 @@ export default function BlogPage() {
                 </ul>
                 <p className="mt-4">{"This illusion is comforting - but it's fragile, misleading, and expensive."}</p>
               </div>
-              <div className="my-12 flex justify-center">
-                <Image
-                  src="/illusion-alignment.png"
-                  alt="The Illusion of Alignment - Multiple tools creating chaos"
-                  width={800}
-                  height={400}
-                  className="rounded-lg"
-                />
-              </div>
+              
             </div>
           </section>
 
           {/* McKinsey Benchmark */}
           <section className="mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-center">
-              <span className="bg-gradient-to-r from-green-400 to-cyan-400 bg-clip-text text-transparent">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-left">
+              <span className="bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">
                 {'McKinsey\'s "best-in-class" benchmark'}
               </span>
             </h2>
-            <div className="text-center mb-8">
+            <div className="text-left mb-8">
               <p className="text-gray-300 text-lg">
                 {
                   "McKinsey's 2024 tech-productivity study found that high-performer IT orgs free up ≈ 30% of their total IT spend through better engineering practices, automation, and tighter cross-functional ways of working"
@@ -321,7 +330,7 @@ export default function BlogPage() {
 
               <div className="text-center py-8">
                 <p className="text-2xl font-bold">
-                  <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+                  <span className="text-white">
                     {"That's the opportunity. To be the cortex."}
                   </span>
                 </p>
@@ -331,7 +340,7 @@ export default function BlogPage() {
 
           {/* How Section */}
           <section className="mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-8 text-center">
+            <h2 className="text-4xl md:text-5xl font-bold mb-8 text-left">
               <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">How?</span>
             </h2>
 
@@ -341,6 +350,15 @@ export default function BlogPage() {
                 <p className="text-gray-300 text-lg mb-4">
                   We start with the bottom layer - your work items, your raw data.
                 </p>
+                <div className="my-12 flex justify-center">
+                  <Image
+                    src="/solution-pyramid.png"
+                    alt="CortexWork's three-layer solution approach"
+                    width={800}
+                    height={600}
+                    className="rounded-lg"
+                  />
+                </div>
                 <ul className="space-y-2 text-gray-300 list-disc list-inside">
                   <li>
                     Right now, this layer is full of garbage: duplicate tickets, outdated issues, disconnected tasks
@@ -398,163 +416,11 @@ export default function BlogPage() {
                 </p>
               </div>
             </div>
-            <div className="my-12 flex justify-center">
-              <Image
-                src="/solution-pyramid.png"
-                alt="CortexWork's three-layer solution approach"
-                width={800}
-                height={600}
-                className="rounded-lg"
-              />
-            </div>
+            
           </section>
 
-          {/* AI Agents */}
-          <section className="mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-8 text-center">
-              <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
-                AI Agents
-              </span>
-            </h2>
-            <p className="text-gray-300 text-lg text-center mb-12">
-              Let me introduce you to the core of our execution engine - a trio of AI agents that work across every
-              layer of the organization.
-            </p>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              <div className="bg-gradient-to-r from-blue-400 via-purple-500 to-orange-400 p-[2px] rounded-3xl">
-                <div className="bg-black/80 backdrop-blur-sm rounded-3xl p-8 h-full">
-                  <h3 className="text-2xl font-bold mb-4 text-purple-400">Scout</h3>
-                  <div className="bg-purple-600 text-white px-4 py-2 rounded-full text-sm mb-6 inline-block">
-                    The Foundation (for ICs)
-                  </div>
-                  <ul className="space-y-2 text-gray-300 text-sm list-disc list-inside">
-                    <li>Operates at the very bottom of the org - where day-to-day execution happens</li>
-                    <li>{"Constantly scans for rotting tickets, duplicate work, or blockers that no one's noticed"}</li>
-                    <li>Think of Scout as a co-pilot for every individual contributor</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="bg-gradient-to-r from-blue-400 via-purple-500 to-orange-400 p-[2px] rounded-3xl">
-                <div className="bg-black/80 backdrop-blur-sm rounded-3xl p-8 h-full">
-                  <h3 className="text-2xl font-bold mb-4 text-cyan-400">Sync</h3>
-                  <div className="bg-cyan-600 text-white px-4 py-2 rounded-full text-sm mb-6 inline-block">
-                    Coordination (for PMs)
-                  </div>
-                  <ul className="space-y-2 text-gray-300 text-sm list-disc list-inside">
-                    <li>Our coordination layer, built for PMs</li>
-                    <li>Auto-aligns updates across Jira, GitHub, and Slack - in real time</li>
-                    <li>Instead of PMs chasing status in meetings, Sync becomes their always-on assistant</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="bg-gradient-to-r from-blue-400 via-purple-500 to-orange-400 p-[2px] rounded-3xl">
-                <div className="bg-black/80 backdrop-blur-sm rounded-3xl p-8 h-full">
-                  <h3 className="text-2xl font-bold mb-4 text-red-400">Sense</h3>
-                  <div className="bg-red-500 text-white px-4 py-2 rounded-full text-sm mb-6 inline-block">
-                    Strategy (for Execs)
-                  </div>
-                  <ul className="space-y-2 text-gray-300 text-sm list-disc list-inside">
-                    <li>Our strategic layer, designed for leadership</li>
-                    <li>Predicts delays more than 14 days before they happen and flags risks early</li>
-                    <li>
-                      Acts as a control tower for executives - offering live foresight instead of lagging dashboards
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* No Visible Footprints */}
-          <section className="mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-green-400 to-cyan-400 bg-clip-text text-transparent">
-                No visible footprints
-              </span>
-            </h2>
-            <div className="space-y-6 text-gray-300 text-lg leading-relaxed">
-              <p>{"So here's something we have been very careful about while designing CortexWork"}</p>
-              <p>
-                <strong className="text-white">{"CortexWork doesn't ask your team to change anything"}</strong> - no new
-                tools, no new habits, no new dashboards to learn.
-              </p>
-              <p className="text-xl font-semibold text-cyan-300">
-                {"It's invisible by design - and that's intentional."}
-              </p>
-
-              <div className="grid md:grid-cols-3 gap-6 my-8">
-                <div className="bg-gray-900/30 rounded-lg p-6 backdrop-blur-sm">
-                  <h3 className="text-xl font-bold text-green-400 mb-3">Zero behavioral change</h3>
-                  <p className="text-sm">
-                    {
-                      "Your ICs, PMs, and execs keep working the way they already do. We don't expect them to adapt to Cortex. Cortex adapts to them."
-                    }
-                  </p>
-                </div>
-
-                <div className="bg-gray-900/30 rounded-lg p-6 backdrop-blur-sm">
-                  <h3 className="text-xl font-bold text-blue-400 mb-3">Zero tool replacement</h3>
-                  <p className="text-sm">
-                    Everything stays exactly where it is. Jira, GitHub, Slack - all of it. Cortex just plugs into the
-                    flow.
-                  </p>
-                </div>
-
-                <div className="bg-gray-900/30 rounded-lg p-6 backdrop-blur-sm">
-                  <h3 className="text-xl font-bold text-purple-400 mb-3">Zero cognitive load</h3>
-                  <p className="text-sm">
-                    No extra dashboards, no toggling between tabs, no overhead. Cortex silently does the heavy lifting
-                    in the background.
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-gradient-to-r from-cyan-900/20 to-purple-900/20 border border-cyan-500/30 rounded-lg p-8 text-center">
-                <p className="text-xl font-semibold text-cyan-300 mb-4">{"That's why we say:"}</p>
-                <p className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                  {
-                    "It fits so seamlessly, you'll forget it's even there... but you'll feel the difference - every single day."
-                  }
-                </p>
-                <p className="text-gray-300 mt-4">
-                  {
-                    "Because for the first time, work starts to feel smoother, cleaner, and less chaotic - without you even realizing why."
-                  }
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Conclusion */}
-          <section className="mb-16">
-            <div className="bg-gradient-to-r from-purple-900/20 to-cyan-900/20 border border-purple-500/30 rounded-lg p-12 text-center">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
-                  So, here is the pitch.
-                </span>
-              </h2>
-              <div className="space-y-6 text-gray-300 text-lg">
-                <p>The world has too many dashboards and too little clarity.</p>
-                <p>
-                  <strong className="text-white">
-                    {"We're not just visualizing broken data - we're fixing it at the source."}
-                  </strong>
-                </p>
-                <p>By connecting fragmented work systems, we turn chaos into clarity, and data into decisions.</p>
-                <p>{"In a world drowning in tools, we're the one that makes sense of them all."}</p>
-
-                <div className="pt-8">
-                  <p className="text-2xl font-bold text-white mb-4">The real question is:</p>
-                  <p className="text-3xl font-bold bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent">
-                    Will you invest in more noise - or the signal that cuts through it?
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
+        
 
           {/* CTA */}
           <div className="text-center py-12">
