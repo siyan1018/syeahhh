@@ -125,8 +125,7 @@ export default function LandingPage() {
                   behavioural change
                 </h3>
                 <p className="text-gray-400 text-sm sm:text-base lg:text-lg leading-relaxed">
-                  Your ICs, PMs, and execs keep working the way they already do. We don't expect them to adapt to
-                  Cortex. Cortex adapts to them.
+                  {"Your ICs, PMs, and execs keep working the way they already do. We don't expect them to adapt to Cortex. Cortex adapts to them."}
                 </p>
               </div>
 
@@ -162,7 +161,7 @@ export default function LandingPage() {
             <span className="font-thin">stack</span>
           </h2>
           <p className="text-gray-400 mb-6 sm:mb-8 lg:mb-12 text-sm sm:text-base">
-            Everything you need, nothing you don't.
+            {"Everything you need, nothing you don't."}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
@@ -261,10 +260,9 @@ export default function LandingPage() {
               <span className="font-light">engineer </span>
               <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">team</span>
             </h2>
-            <p className="text-gray-400 mb-8 text-xl">McKinsey's "best-in-class" benchmark</p>
+            <p className="text-gray-400 mb-8 text-xl">{"McKinsey's 'best-in-class' benchmark"}</p>
             <p className="text-gray-300 text-sm max-w-2xl mx-auto mb-12">
-              McKinsey's 2024 tech productivity study found that high-performers (1 orgs free up 4-30 % of their total
-              IT spend through better engineering practices, automation, and tighter cross-functional ways of working
+              {"McKinsey's 2024 tech productivity study found that high-performers (1 orgs free up 4-30 % of their total IT spend through better engineering practices, automation, and tighter cross-functional ways of working"}
             </p>
           </div>
 

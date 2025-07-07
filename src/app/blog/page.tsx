@@ -98,7 +98,7 @@ export default function BlogPage() {
 
               <p>
                 Those goals get broken down into <strong className="text-white">initiatives</strong>. These are handled
-                by different business units. Each BU picks up what's relevant to them and starts planning how to deliver
+                by different business units. Each BU picks up what is relevant to them and starts planning how to deliver
                 on those goals.
               </p>
 
@@ -120,7 +120,7 @@ export default function BlogPage() {
               <div className="bg-red-900/20 border border-red-500/30 rounded-lg p-6">
                 <p className="text-red-300">
                   <strong>Now if we talk scale</strong> - imagine 5 strategic goals can easily explode into 1,500 work
-                  items at the execution level. It grows massively and exponentially at the bottom. And here's the
+                  items at the execution level. It grows massively and exponentially at the bottom. And here is the
                   truth: <strong>this is where strategy dies.</strong>
                 </p>
               </div>
@@ -163,9 +163,9 @@ export default function BlogPage() {
 
               <div className="bg-red-900/20 border border-red-500/30 rounded-lg p-6">
                 <p className="text-red-300">
-                  But here's the problem: the more tools you have, the harder it becomes to stitch together a clear picture. 
+                  But here is the problem: the more tools you have, the harder it becomes to stitch together a clear picture. 
                   Teams end up spending countless hours just trying to connect the dots - mapping updates, syncing statuses, 
-                  formatting reports - all to build some form of a 'single source of truth.
+                  formatting reports - all to build some form of a single source of truth.
                 </p>
               </div>
 
@@ -185,7 +185,7 @@ export default function BlogPage() {
 
               <p>
                 We create processes, we set up PMOs, we schedule reviews, stand-ups, retros, status updates - and before
-                we know it, we're stuck in an infinite loop of meetings to prep for meetings, which are prepping for
+                we know it, we are stuck in an infinite loop of meetings to prep for meetings, which are prepping for
                 even more meetings.
               </p>
               <div className="my-12 flex justify-center">
@@ -443,7 +443,7 @@ export default function BlogPage() {
                   zero-disruption intelligence that adapts to your culture, learns your patterns, and compounds in value over time. 
                   The result is organizations moving from reactive firefighting to proactive strategic execution, making one PM feel 
                   like ten while eliminating the meetings-about-meetings cycle that burns out teams and wastes resources. 
-                  We're not building another dashboard—we're building the missing nervous system that makes sense of all your existing tools.
+                  We are not building another dashboard—we are building the missing nervous system that makes sense of all your existing tools.
                 {/* </strong> */}
               </p>
 
