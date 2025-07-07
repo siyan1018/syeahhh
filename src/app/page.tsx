@@ -187,11 +187,12 @@ export default function LandingPage() {
 
         {/* AI Agent Stack */}
         <section className="px-4 sm:px-6 lg:px-12 py-10 sm:py-16 lg:py-20 max-w-6xl mx-auto text-center h-screen flex flex-col justify-center snap-start snap-always">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 font-thin">
+          <h2 className="text-2xl sm:text-4xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 font-thin">
+            <span className="font-thin">Meet your</span>
             <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-bold">
-              AI Agent{" "}
+              {" "}AI Agents
             </span>
-            <span className="font-thin">stack</span>
+            {/* <span className="font-thin">stack</span> */}
           </h2>
           <p className="text-gray-400 mb-6 sm:mb-8 lg:mb-12 text-sm sm:text-base">
             {"Everything you need, nothing you don't."}
@@ -353,7 +354,7 @@ export default function LandingPage() {
         {/* Cost Savings Section */}
         <section className="px-6 lg:px-12 py-20 max-w-6xl mx-auto h-screen flex flex-col justify-center snap-start snap-always ">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            <h2 className="text-2xl sm:text-4xl md:text-4xl lg:text-5xl font-bold mb-4">
               <span className="bg-gradient-to-r from-cyan-400 to-green-400 bg-clip-text text-transparent">$$$</span>{" "}
               <span className="font-light">Waste for a </span>
               <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">100</span>{" "}
@@ -481,7 +482,7 @@ export default function LandingPage() {
           <div className="container mx-auto px-4 max-w-7xl relative z-10">
             {/* Main Heading */}
             <div className="text-center mb-16">
-              <h2 className="text-5xl md:text-7xl font-thin text-white mb-8">
+              <h2 className="text-2xl sm:text-4xl md:text-4xl lg:text-5xl font-thin text-white mb-8">
                 The ROI is{' '}
                 <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 font-normal bg-clip-text text-transparent animate-pulse">
                   Immediate
