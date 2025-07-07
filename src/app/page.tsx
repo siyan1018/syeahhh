@@ -36,13 +36,13 @@ export default function LandingPage() {
           {/* Looper Background - positioned at bottom of hero */}
           <div className="absolute -inset-x-[50vw] -inset-y-[20vh] -z-10">
             <div
-              className="absolute inset-0 opacity-60"
+              className="absolute inset-0 opacity-100"
               style={{
                 backgroundImage: "url(/looper-bg.svg)",
                 backgroundSize: "120% 120%",
                 backgroundPosition: "center center",
                 backgroundRepeat: "no-repeat",
-                transform: "translateY(-30px)",
+                transform: "translateY(-30px) rotate(-25deg)",
                 top: "200px",
               }}
             />
@@ -169,7 +169,10 @@ export default function LandingPage() {
             {/* Scout Card */}
             <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-r from-blue-400 via-purple-500 to-orange-400 p-[2px]">
               <div className="bg-black/80 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 h-full">
-                <h3 className="text-lg sm:text-xl lg:text-2xl font-bold mb-4 sm:mb-6 lg:mb-8 text-white">Scout</h3>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-bold mb-2 sm:mb-4 font-thin">
+                  <span className="font-thin">Scout</span>
+                </h2>
+                {/* <h3 className="text-lg sm:text-xl lg:text-2xl font-bold mb-4 sm:mb-6 lg:mb-8 text-white">Scout</h3> */}
                 <div className="w-16 h-20 sm:w-20 sm:h-24 lg:w-20 lg:h-40 mx-auto mb-4 sm:mb-6 lg:mb-8 relative flex items-center justify-center">
                   <Image
                     src="/ai-agents-scout.png"
@@ -179,17 +182,20 @@ export default function LandingPage() {
                     className="object-contain sm:w-[100px] sm:h-[100px] lg:w-[160px] lg:h-[160px]"
                   />
                 </div>
-                <div className="bg-purple-600 text-white px-3 sm:px-4 py-1 sm:py-2 rounded-full text-xs sm:text-sm mb-3 sm:mb-4 lg:mb-6 inline-block">
+                <div className="bg-purple-600 text-white px-3 sm:px-4 py-1 sm:py-2 rounded-md text-xs sm:text-sm mb-3 sm:mb-4 lg:mb-6 inline-block">
                   Co-pilot for every IC
                 </div>
-                <p className="text-gray-400 text-xs sm:text-sm">Finds rotting tickets and hidden blockers</p>
+                <p className="text-gray-400 text-xs sm:text-sm">Finds rotting tickets, fix stale data and track hidden blockers</p>
               </div>
             </div>
 
             {/* Sync Card */}
             <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-r from-blue-400 via-purple-500 to-orange-400 p-[2px]">
               <div className="bg-black/80 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 h-full">
-                <h3 className="text-lg sm:text-xl lg:text-2xl font-bold mb-4 sm:mb-6 lg:mb-8 text-white">Sync</h3>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-bold mb-2 sm:mb-4 font-thin">
+                  <span className="font-thin">Sync</span>
+                </h2>
+                {/* <h3 className="text-lg sm:text-xl lg:text-2xl font-bold mb-4 sm:mb-6 lg:mb-8 text-white">Sync</h3> */}
                   <div className="w-16 h-20 sm:w-20 sm:h-24 lg:w-30 lg:h-40 mx-auto mb-4 sm:mb-6 lg:mb-8 relative flex items-center justify-center">
                     <Image
                       src="/ai-agents-sync.png"
@@ -199,17 +205,20 @@ export default function LandingPage() {
                       className="object-contain sm:w-[100px] sm:h-[100px] lg:w-[160px] lg:h-[160px]"
                     />
                   </div>
-                <div className="bg-cyan-600 text-white px-3 sm:px-4 py-1 sm:py-2 rounded-full text-xs sm:text-sm mb-3 sm:mb-4 lg:mb-6 inline-block">
+                <div className="bg-cyan-600 text-white px-3 sm:px-4 py-1 sm:py-2 rounded-md text-xs sm:text-sm mb-3 sm:mb-4 lg:mb-6 inline-block">
                   Assistant to every PM
                 </div>
-                <p className="text-gray-400 text-xs sm:text-sm">Auto-aligns Jira, GitHub, Slack in real-time</p>
+                <p className="text-gray-400 text-xs sm:text-sm">Auto-aligns Jira, GitHub, <br />Slack in real-time</p>
               </div>
             </div>
 
             {/* Sense Card */}
             <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-r from-blue-400 via-purple-500 to-orange-400 p-[2px] sm:col-span-2 lg:col-span-1">
               <div className="bg-black/80 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 h-full">
-                <h3 className="text-lg sm:text-xl lg:text-2xl font-bold mb-4 sm:mb-6 lg:mb-8 text-white">Sense</h3>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-3]4xl font-bold mb-2 sm:mb-4 font-thin">
+                  <span className="font-thin">Sense</span>
+                </h2>
+                {/* <h3 className="text-lg sm:text-xl lg:text-2xl font-bold mb-4 sm:mb-6 lg:mb-8 text-white">Sense</h3> */}
                 <div className="w-16 h-20 sm:w-20 sm:h-24 lg:w-20 lg:h-40 mx-auto mb-4 sm:mb-6 lg:mb-8 relative flex items-center justify-center">
                   <Image
                     src="/ai-agents-sense.png"
@@ -219,10 +228,10 @@ export default function LandingPage() {
                     className="object-contain sm:w-[100px] sm:h-[100px] lg:w-[160px] lg:h-[160px]"
                   />
                 </div>
-                <div className="bg-red-500 text-white px-3 sm:px-4 py-1 sm:py-2 rounded-full text-xs sm:text-sm mb-3 sm:mb-4 lg:mb-6 inline-block">
+                <div className="bg-red-500 text-white px-3 sm:px-4 py-1 sm:py-2 rounded-md text-xs sm:text-sm mb-3 sm:mb-4 lg:mb-6 inline-block">
                   Control tower for Execs
                 </div>
-                <p className="text-gray-400 text-xs sm:text-sm">Predicts delays 14+ days before they happen</p>
+                <p className="text-gray-400 text-xs sm:text-sm">Predicts delays <strong>14+ days </strong><br />before they happen</p>
               </div>
             </div>
           </div>
@@ -243,7 +252,7 @@ export default function LandingPage() {
         </section>
 
         {/* Cost Savings Section */}
-        <section className="px-6 lg:px-12 py-20 max-w-6xl mx-auto h-screen flex flex-col justify-center snap-start snap-always">
+        <section className="px-6 lg:px-12 py-20 max-w-6xl mx-auto h-screen flex flex-col justify-center snap-start snap-always ">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               <span className="bg-gradient-to-r from-cyan-400 to-green-400 bg-clip-text text-transparent">$$$</span>{" "}
@@ -358,33 +367,8 @@ export default function LandingPage() {
               </div>
             </div>
           </div>
-          {/* Temp Footer */}
-          <div className="flex flex-col md:flex-row justify-between items-center max-w-6xl mx-auto">
-            <div className="flex items-center space-x-2 mb-4 md:mb-0">
-              <Image src="/logo-white.png" alt="CortexWork Logo" width={24} height={24} />
-              <span className="font-semibold">CortexWork</span>
-            </div>
 
-            {/* <div className="flex items-center space-x-6">
-              <Link href="#" className="text-gray-400 hover:text-white transition-colors">
-                &nbsp; Privacy Policy
-              </Link>
-              <Link href="#" className="text-gray-400 hover:text-white transition-colors">
-                Terms of Use
-              </Link>
-              <div className="flex items-center space-x-4">
-                <Link href="#" className="text-gray-400 hover:text-white transition-colors">
-                  <Twitter className="w-5 h-5" />
-                </Link>
-                <Link href="#" className="text-gray-400 hover:text-white transition-colors">
-                  <Linkedin className="w-5 h-5" />
-                </Link>
-                <Link href="#" className="text-gray-400 hover:text-white transition-colors">
-                  <Github className="w-5 h-5" />
-                </Link>
-              </div>
-            </div> */}
-          </div>
+          
         </section>
 
         {/* Footer with CTA */}
