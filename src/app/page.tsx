@@ -327,7 +327,7 @@ export default function LandingPage() {
                   behavioural change
                 </h3>
                 <p className="text-gray-400 text-sm sm:text-base lg:text-lg leading-relaxed">
-                  Your ICs, PMs, and execs keep working the way they already do. We don't expect them to adapt to Cortex. Cortex adapts to them.
+                  {"Your ICs, PMs, and execs keep working the way they already do. We don't expect them to adapt to Cortex. Cortex adapts to them."}
                 </p>
               </div>
               
