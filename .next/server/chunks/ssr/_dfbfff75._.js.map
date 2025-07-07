@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 6, "column": 0}, "map": {"version":3,"sources":[],"names":[],"mappings":"","debugId":null}},
+    {"offset": {"line": 24, "column": 0}, "map": {"version":3,"sources":["file:///Users/gauravchanchal/Documents/landing-cw/src/app/page.tsx"],"sourcesContent":["import { Button } from \"@/components/ui/button\"\nimport { ArrowRight, Twitter, Linkedin, Github } from \"lucide-react\"\nimport Image from \"next/image\"\nimport Link from \"next/link\"\nimport AnimatedText from \"@/components/animated-text\"\n\nexport default function LandingPage() {\n  return (\n\n    <div className=\"h-screen overflow-y-scroll scroll-smooth snap-y snap-mandatory bg-black text-white relative font-sans\">\n      {/* Background Images - keep these non-selectable */}\n      <div className=\"fixed inset-0 z-0 select-none\">\n        <Image src=\"/wireframe-bg.png\" alt=\"Wireframe background\" fill className=\"object-cover opacity-60\" priority />\n        <div className=\"absolute inset-0 bg-black/50\" />\n      </div>\n\n      {/* Content - make sure it's above background */}\n      <div className=\"relative z-10\">\n        {/* Rest of your content */}\n      </div>\n    </div>\n\n    \n  )\n}\n"],"names":[],"mappings":";;;;AAEA;;;AAIe,SAAS;IACtB,qBAEE,8OAAC;QAAI,WAAU;;0BAEb,8OAAC;gBAAI,WAAU;;kCACb,8OAAC,6HAAA,CAAA,UAAK;wBAAC,KAAI;wBAAoB,KAAI;wBAAuB,IAAI;wBAAC,WAAU;wBAA0B,QAAQ;;;;;;kCAC3G,8OAAC;wBAAI,WAAU;;;;;;;;;;;;0BAIjB,8OAAC;gBAAI,WAAU;;;;;;;;;;;;AAOrB","debugId":null}}]
+}

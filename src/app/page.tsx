@@ -297,7 +297,8 @@ export default function LandingPage() {
               </span>
             </h2>
           </div>
-          <div className="text-right mb-8 sm:mb-12 lg:mb-16">
+          
+          <div className="text-left mb-8 sm:mb-12 lg:mb-16 pl-[20%]">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-normal leading-tight">
               <span className="bg-gradient-to-r from-cyan-400 to-cyan-300 bg-clip-text text-transparent">
                 Impactful
@@ -308,43 +309,43 @@ export default function LandingPage() {
             </h2>
           </div>
 
-          {/* Two Column Layout */}
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-            {/* Left Column - Large "0" */}
-            <div className="flex justify-center lg:justify-end order-2 lg:order-1">
-              <div className="text-6xl sm:text-8xl md:text-9xl lg:text-[200px] xl:text-[250px] 2xl:text-[180px] font-bold leading-none">
-                <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">ZERO</span>
+          {/* Two Column Layout - Always 2 columns, even on mobile */}
+          <div className="grid grid-cols-[auto_1fr] lg:grid-cols-2 gap-4 lg:gap-16 items-center">
+            {/* Left Column - Large "ZERO" - Rotated on mobile */}
+            <div className="flex justify-center lg:justify-end order-1">
+              <div className="text-6xl sm:text-7xl md:text-9xl lg:text-[200px] xl:text-[250px] 2xl:text-[180px] font-bold leading-none">
+                <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent block -rotate-90 lg:rotate-0 origin-center">
+                  ZERO
+                </span>
               </div>
             </div>
 
             {/* Right Column - Content */}
-            <div className="space-y-6 sm:space-y-8 lg:space-y-12 order-1 lg:order-2">
+            <div className="space-y-6 sm:space-y-8 lg:space-y-12 order-2">
               <div>
                 <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 lg:mb-4 text-white">
                   behavioural change
                 </h3>
                 <p className="text-gray-400 text-sm sm:text-base lg:text-lg leading-relaxed">
-                  {"Your ICs, PMs, and execs keep working the way they already do. We don't expect them to adapt to Cortex. Cortex adapts to them."}
+                  Your ICs, PMs, and execs keep working the way they already do. We don't expect them to adapt to Cortex. Cortex adapts to them.
                 </p>
               </div>
-
+              
               <div>
                 <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 lg:mb-4 text-white">
                   tools replacement
                 </h3>
                 <p className="text-gray-400 text-sm sm:text-base lg:text-lg leading-relaxed">
-                  Everything stays exactly where it is. Jira, GitHub, Slack - all of it. Cortex just plugs into the
-                  flow.
+                  Everything stays exactly where it is. Jira, GitHub, Slack - all of it. Cortex just plugs into the flow.
                 </p>
               </div>
-
+              
               <div>
                 <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 lg:mb-4 text-white">
                   overhead
                 </h3>
                 <p className="text-gray-400 text-sm sm:text-base lg:text-lg leading-relaxed">
-                  Engineers build, Agents update. Removes up-to 70 % of manual PM grunt work, pays back in {"<"} 60
-                  days.
+                  Engineers build, Agents update. Removes up-to 70 % of manual PM grunt work, pays back in {"<"} 60 days.
                 </p>
               </div>
             </div>
@@ -471,9 +472,9 @@ export default function LandingPage() {
         </section>
 
         {/* ROI Section - Enhanced with Animations */}
-        <section className="px-6 lg:px-12 py-20 max-w-6xl mx-auto h-screen flex flex-col justify-center snap-start snap-always ">
-          {/* Animated Background Elements */}
-          <div className="absolute inset-0 opacity-10">
+        <section className="px-6 lg:px-12 py-20 max-w-6xl mx-auto h-screen flex flex-col justify-center snap-start snap-always relative">
+          {/* Animated Background Elements - Fixed positioning and z-index */}
+          <div className="absolute inset-0 opacity-10 pointer-events-none -z-10">
             <div className="absolute top-20 left-10 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
             <div className="absolute top-40 right-10 w-72 h-72 bg-cyan-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse delay-1000"></div>
             <div className="absolute bottom-20 left-1/2 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse delay-2000"></div>
@@ -498,11 +499,11 @@ export default function LandingPage() {
 
             {/* ROI Metrics Grid */}
             <div className="grid md:grid-cols-4 gap-8 max-w-6xl mx-auto">
+              {/* Your existing cards remain the same */}
               {/* Metric 1: 70% Reduction */}
               <div className="relative group">
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-500 via-pink-500 to-purple-600 rounded-3xl blur opacity-75 group-hover:opacity-100 transition duration-1000"></div>
                 <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-center h-full border border-gray-700">
-                  {/* Animated Counter */}
                   <div className="mb-6">
                     <div className="text-6xl md:text-6xl font-thin bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">
                       70%
@@ -511,18 +512,12 @@ export default function LandingPage() {
                       <div className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full animate-pulse" style={{width: '70%'}}></div>
                     </div>
                   </div>
-                  
                   <h3 className="text-lg font-normal text-white mb-2">Reduction in</h3>
                   <p className="text-gray-300 text-sm">manual PM work</p>
-                  
-                  {/* Floating Icon */}
-                  {/* <div className="absolute -top-3 -right-3 w-8 h-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-sm animate-bounce">
-                    📉
-                  </div> */}
                 </div>
               </div>
 
-              {/* Metric 2: $12K Cost */}
+              {/* Metric 2: $25K Cost */}
               <div className="relative group">
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 rounded-3xl blur opacity-75 group-hover:opacity-100 transition duration-1000"></div>
                 <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-center h-full border border-gray-700">
@@ -535,13 +530,8 @@ export default function LandingPage() {
                       <span className="text-red-400 line-through text-sm">$90K</span>
                     </div>
                   </div>
-                  
                   <h3 className="text-lg font-normal text-white mb-2">Annual cost Vs</h3>
                   <p className="text-gray-300 text-sm">$90K human PM</p>
-                  
-                  {/* <div className="absolute -top-3 -right-3 w-8 h-8 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center text-white text-sm animate-bounce delay-300">
-                    💰
-                  </div> */}
                 </div>
               </div>
 
@@ -557,13 +547,8 @@ export default function LandingPage() {
                       <div className="bg-gradient-to-r from-cyan-500 to-blue-500 h-2 rounded-full animate-pulse" style={{width: '85%'}}></div>
                     </div>
                   </div>
-                  
                   <h3 className="text-lg font-normal text-white mb-2">Days to full</h3>
                   <p className="text-gray-300 text-sm">ROI payback</p>
-                  
-                  {/* <div className="absolute -top-3 -right-3 w-8 h-8 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center text-white text-sm animate-bounce delay-500">
-                    ⚡
-                  </div> */}
                 </div>
               </div>
 
@@ -583,13 +568,8 @@ export default function LandingPage() {
                       </div>
                     </div>
                   </div>
-                  
                   <h3 className="text-lg font-normal text-white mb-2">Days early warning</h3>
                   <p className="text-gray-300 text-sm">on risks</p>
-                  
-                  {/* <div className="absolute -top-3 -right-3 w-8 h-8 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center text-white text-sm animate-bounce delay-700">
-                    🚨
-                  </div> */}
                 </div>
               </div>
             </div>
@@ -599,8 +579,7 @@ export default function LandingPage() {
               <div className="inline-flex items-center space-x-4 bg-gradient-to-r from-purple-900/50 to-pink-900/50 border border-purple-500/30 rounded-full px-8 py-4">
                 <span className="text-gray-300">ROI Calculator:</span>
                 <span className="text-2xl font-thin bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">
-                  <strong>$78K </strong>
-                  saved annually
+                  <strong>$78K </strong>saved annually
                 </span>
                 <span className="text-gray-400">per 50 engineers</span>
               </div>
