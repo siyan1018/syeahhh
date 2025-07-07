@@ -211,7 +211,9 @@ export default function BlogPage() {
                     }
                   </li>
                 </ul>
-                <p className="mt-4">{"This illusion is comforting - but it's fragile, misleading, and expensive."}</p>
+                <p className="mt-4">
+                  {"This illusion is comforting - but it's fragile, misleading, and expensive."}
+                </p>
               </div>
               
             </div>
@@ -430,7 +432,7 @@ export default function BlogPage() {
               
               <p>
                 {/* <strong className="text-white"> */}
-                  CortexWork solves the fundamental problem plaguing modern organizations—the disconnect between strategy and 
+                  CortexWork solves the fundamental problem plaguing modern organizations - the disconnect between strategy and 
                   execution caused by fragmented tools and systems. While teams juggle dozens of disconnected platforms like Jira, 
                   GitHub, Slack, and Figma, spending 30% of their time on manual coordination and working with 48-hour-old data, 
                   CortexWork acts as the missing organizational brain that connects everything without disrupting anything. 
@@ -439,11 +441,11 @@ export default function BlogPage() {
                   and Strategy (enabling predictive execution with 180-day forecasting and early warning systems). 
                 </p>
                 <p>  
-                  Through three AI agents—Scout for cleanup, Sync for coordination, and Sense for strategy—we deliver 
+                  Through three AI agents - Scout for cleanup, Sync for coordination, and Sense for strategy - we deliver 
                   zero-disruption intelligence that adapts to your culture, learns your patterns, and compounds in value over time. 
                   The result is organizations moving from reactive firefighting to proactive strategic execution, making one PM feel 
                   like ten while eliminating the meetings-about-meetings cycle that burns out teams and wastes resources. 
-                  We are not building another dashboard—we are building the missing nervous system that makes sense of all your existing tools.
+                  We are not building another dashboard - we are building the missing nervous system that makes sense of all your existing tools.
                 {/* </strong> */}
               </p>
 

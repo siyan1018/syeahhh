@@ -85,70 +85,103 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Invisible by Design Section */}
+        {/* Project Management Chaos Section */}
         <section className="px-4 sm:px-6 lg:px-12 py-10 sm:py-16 lg:py-20 max-w-6xl mx-auto h-screen flex flex-col justify-center snap-start snap-always">
-          {/* Centered Heading */}
-          <div className="text-left mb-1">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-normal leading-tight">
-              <span className="bg-gradient-to-r from-cyan-400 to-cyan-300 bg-clip-text text-transparent">
-                Invisible
-              </span>{" "}
-              <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-thin">
-                by design
-              </span>
-            </h2>
-          </div>
-          <div className="text-right mb-8 sm:mb-12 lg:mb-16">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-normal leading-tight">
-              <span className="bg-gradient-to-r from-cyan-400 to-cyan-300 bg-clip-text text-transparent">
-                Impactful
-              </span>{" "}
-              <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-thin">
-                by default
-              </span>
-            </h2>
-          </div>
+          <div className="container mx-auto px-4 max-w-6xl">
+            {/* Main Heading */}
+            <div className="text-center mb-16">
+              {/* <h2 className="text-4xl md:text-6xl font-bold text-white mb-8">
+                The Project Management Chaos
+              </h2> */}
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 font-thin">
+                <span className="font-thin">The Project Management {" "}</span>
+                <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-bold">
+                 Chaos
+                </span>
+              </h2>
+              <p className="text-lg md:text-xl text-gray-300 max-w-4xl mx-auto">
+                Your team drowns in context-hunting, meeting drag & rework. For every 30-50 engineers, you hire a{' '}
+                <span className="text-purple-400 font-semibold">$90K Project Manager</span>{' '}
+                just to chase status updates.
+              </p>
+            </div>
 
-          {/* Two Column Layout */}
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-            {/* Left Column - Large "0" */}
-            <div className="flex justify-center lg:justify-end order-2 lg:order-1">
-              <div className="text-6xl sm:text-8xl md:text-9xl lg:text-[200px] xl:text-[250px] 2xl:text-[180px] font-bold leading-none">
-                <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">ZERO</span>
+            {/* Problem Cards Grid */}
+            {/* Problem Cards Grid - Enhanced Design */}
+            <div className="grid md:grid-cols-3 gap-10 mb-12 max-w-5xl mx-auto">
+              {/* Chaos Card */}
+              <div className="relative group">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-center h-full">
+                  {/* Custom Fire Icon */}
+                  <div className="w-20 h-20 mx-auto mb-6 relative">
+                    <div className="relative text-6xl">🔥</div>
+                  </div>
+                  
+                  <div className="bg-gradient-to-r from-red-500 to-orange-500 text-white px-6 py-2 rounded-full text-sm font-semibold mb-6 inline-block">
+                    Data Scattered Everywhere
+                  </div>
+                  
+                  <h3 className="text-4xl font-thin text-white mb-4">Chaos</h3>
+                  <p className="text-gray-300 leading-relaxed text-sm">
+                    Data scattered across GitHub, Jira, Slack, Figma, Notion. Multiple tools, multiple truths, zero clarity.
+                  </p>
+                </div>
+              </div>
+
+              {/* Burnout Card */}
+              <div className="relative group">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-center h-full">
+                  {/* Custom Burnout Icon */}
+                  <div className="w-20 h-20 mx-auto mb-6 relative">
+                    <div className="relative text-6xl">😵‍💫</div>
+                  </div>
+                  
+                  <div className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-6 py-2 rounded-full text-sm font-semibold mb-6 inline-block">
+                    Meeting Overload
+                  </div>
+                  
+                  <h3 className="text-4xl font-thin text-white mb-4">Burnout</h3>
+                  <p className="text-gray-300 leading-relaxed text-sm">
+                    Endless meetings to prep for meetings. Teams spend more time updating status than building product.
+                  </p>
+                </div>
+              </div>
+
+              {/* Waste Card */}
+              <div className="relative group">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-center h-full">
+                  {/* Custom Waste Icon */}
+                  <div className="w-20 h-20 mx-auto mb-6 relative">
+                    <div className="relative text-6xl">💸</div>
+                  </div>
+                  
+                  <div className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-2 rounded-full text-sm font-semibold mb-6 inline-block">
+                    ~30% IT Spend Lost
+                  </div>
+                  
+                  <h3 className="text-4xl font-thin text-white mb-4">Waste</h3>
+                  <p className="text-gray-300 leading-relaxed text-sm">
+                    McKinsey found high-performer IT orgs free up{' '}
+                    <span className="text-purple-400 font-semibold">~30% of total IT spend</span>{' '}
+                    through better practices.
+                  </p>
+                </div>
               </div>
             </div>
 
-            {/* Right Column - Content */}
-            <div className="space-y-6 sm:space-y-8 lg:space-y-12 order-1 lg:order-2">
-              <div>
-                <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 lg:mb-4 text-white">
-                  behavioural change
-                </h3>
-                <p className="text-gray-400 text-sm sm:text-base lg:text-lg leading-relaxed">
-                  {"Your ICs, PMs, and execs keep working the way they already do. We don't expect them to adapt to Cortex. Cortex adapts to them."}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 lg:mb-4 text-white">
-                  tools replacement
-                </h3>
-                <p className="text-gray-400 text-sm sm:text-base lg:text-lg leading-relaxed">
-                  Everything stays exactly where it is. Jira, GitHub, Slack - all of it. Cortex just plugs into the
-                  flow.
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 lg:mb-4 text-white">
-                  overhead
-                </h3>
-                <p className="text-gray-400 text-sm sm:text-base lg:text-lg leading-relaxed">
-                  Engineers build, Agents update. Removes up-to 70 % of manual PM grunt work, pays back in {"<"} 60
-                  days.
-                </p>
-              </div>
-            </div>
+            {/* Cost Impact Card */}
+            {/* <div className="bg-gradient-to-r from-gray-900/80 to-gray-800/80 border border-gray-700 rounded-2xl p-8 text-center">
+              <h3 className="text-2xl md:text-3xl font-bold text-purple-400 mb-4">
+                The Real Cost for a 100-Engineer Team
+              </h3>
+              <p className="text-xl md:text-2xl text-gray-300">
+                <span className="text-purple-400 font-bold text-3xl md:text-4xl">$5.4M wasted annually</span>{' '}
+                on execution chaos, manual PM work, and project overruns.
+              </p>
+            </div> */}
           </div>
         </section>
 
@@ -248,6 +281,73 @@ export default function LandingPage() {
                 </span>
               </span>
           </h2>
+        </section>
+
+        {/* Invisible by Design Section */}
+        <section className="px-4 sm:px-6 lg:px-12 py-10 sm:py-16 lg:py-20 max-w-6xl mx-auto h-screen flex flex-col justify-center snap-start snap-always">
+          {/* Centered Heading */}
+          <div className="text-left mb-1">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-normal leading-tight">
+              <span className="bg-gradient-to-r from-cyan-400 to-cyan-300 bg-clip-text text-transparent">
+                Invisible
+              </span>{" "}
+              <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-thin">
+                by design
+              </span>
+            </h2>
+          </div>
+          <div className="text-right mb-8 sm:mb-12 lg:mb-16">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-normal leading-tight">
+              <span className="bg-gradient-to-r from-cyan-400 to-cyan-300 bg-clip-text text-transparent">
+                Impactful
+              </span>{" "}
+              <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-thin">
+                by default
+              </span>
+            </h2>
+          </div>
+
+          {/* Two Column Layout */}
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+            {/* Left Column - Large "0" */}
+            <div className="flex justify-center lg:justify-end order-2 lg:order-1">
+              <div className="text-6xl sm:text-8xl md:text-9xl lg:text-[200px] xl:text-[250px] 2xl:text-[180px] font-bold leading-none">
+                <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">ZERO</span>
+              </div>
+            </div>
+
+            {/* Right Column - Content */}
+            <div className="space-y-6 sm:space-y-8 lg:space-y-12 order-1 lg:order-2">
+              <div>
+                <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 lg:mb-4 text-white">
+                  behavioural change
+                </h3>
+                <p className="text-gray-400 text-sm sm:text-base lg:text-lg leading-relaxed">
+                  {"Your ICs, PMs, and execs keep working the way they already do. We don't expect them to adapt to Cortex. Cortex adapts to them."}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 lg:mb-4 text-white">
+                  tools replacement
+                </h3>
+                <p className="text-gray-400 text-sm sm:text-base lg:text-lg leading-relaxed">
+                  Everything stays exactly where it is. Jira, GitHub, Slack - all of it. Cortex just plugs into the
+                  flow.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 lg:mb-4 text-white">
+                  overhead
+                </h3>
+                <p className="text-gray-400 text-sm sm:text-base lg:text-lg leading-relaxed">
+                  Engineers build, Agents update. Removes up-to 70 % of manual PM grunt work, pays back in {"<"} 60
+                  days.
+                </p>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* Cost Savings Section */}
@@ -367,6 +467,144 @@ export default function LandingPage() {
           </div>
 
           
+        </section>
+
+        {/* ROI Section - Enhanced with Animations */}
+        <section className="px-6 lg:px-12 py-20 max-w-6xl mx-auto h-screen flex flex-col justify-center snap-start snap-always ">
+          {/* Animated Background Elements */}
+          <div className="absolute inset-0 opacity-10">
+            <div className="absolute top-20 left-10 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
+            <div className="absolute top-40 right-10 w-72 h-72 bg-cyan-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse delay-1000"></div>
+            <div className="absolute bottom-20 left-1/2 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse delay-2000"></div>
+          </div>
+
+          <div className="container mx-auto px-4 max-w-7xl relative z-10">
+            {/* Main Heading */}
+            <div className="text-center mb-16">
+              <h2 className="text-5xl md:text-7xl font-thin text-white mb-8">
+                The ROI is{' '}
+                <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 font-normal bg-clip-text text-transparent animate-pulse">
+                  Immediate
+                </span>
+              </h2>
+              <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto">
+                Stop paying{' '}
+                <span className="text-red-400 font-thin line-through">$90K</span>{' '}
+                for human PMs to chase status. <br />Get AI PM Agent capabilities at{' '}
+                <span className="text-green-400 font-bold">1/10th </span>the cost.
+              </p>
+            </div>
+
+            {/* ROI Metrics Grid */}
+            <div className="grid md:grid-cols-4 gap-8 max-w-6xl mx-auto">
+              {/* Metric 1: 70% Reduction */}
+              <div className="relative group">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-500 via-pink-500 to-purple-600 rounded-3xl blur opacity-75 group-hover:opacity-100 transition duration-1000"></div>
+                <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-center h-full border border-gray-700">
+                  {/* Animated Counter */}
+                  <div className="mb-6">
+                    <div className="text-6xl md:text-6xl font-thin bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">
+                      70%
+                    </div>
+                    <div className="w-full bg-gray-700 rounded-full h-2 mb-4">
+                      <div className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full animate-pulse" style={{width: '70%'}}></div>
+                    </div>
+                  </div>
+                  
+                  <h3 className="text-lg font-normal text-white mb-2">Reduction in</h3>
+                  <p className="text-gray-300 text-sm">manual PM work</p>
+                  
+                  {/* Floating Icon */}
+                  {/* <div className="absolute -top-3 -right-3 w-8 h-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-sm animate-bounce">
+                    📉
+                  </div> */}
+                </div>
+              </div>
+
+              {/* Metric 2: $12K Cost */}
+              <div className="relative group">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 rounded-3xl blur opacity-75 group-hover:opacity-100 transition duration-1000"></div>
+                <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-center h-full border border-gray-700">
+                  <div className="mb-6">
+                    <div className="text-6xl md:text-6xl font-thin bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent mb-2">
+                      $25K
+                    </div>
+                    <div className="flex justify-center items-center space-x-2 mb-4">
+                      <span className="text-green-400 text-sm">vs</span>
+                      <span className="text-red-400 line-through text-sm">$90K</span>
+                    </div>
+                  </div>
+                  
+                  <h3 className="text-lg font-normal text-white mb-2">Annual cost Vs</h3>
+                  <p className="text-gray-300 text-sm">$90K human PM</p>
+                  
+                  {/* <div className="absolute -top-3 -right-3 w-8 h-8 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center text-white text-sm animate-bounce delay-300">
+                    💰
+                  </div> */}
+                </div>
+              </div>
+
+              {/* Metric 3: <60 Days Payback */}
+              <div className="relative group">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-500 rounded-3xl blur opacity-75 group-hover:opacity-100 transition duration-1000"></div>
+                <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-center h-full border border-gray-700">
+                  <div className="mb-6">
+                    <div className="text-6xl md:text-6xl font-thin bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent mb-2">
+                      {'<60'}
+                    </div>
+                    <div className="w-full bg-gray-700 rounded-full h-2 mb-4">
+                      <div className="bg-gradient-to-r from-cyan-500 to-blue-500 h-2 rounded-full animate-pulse" style={{width: '85%'}}></div>
+                    </div>
+                  </div>
+                  
+                  <h3 className="text-lg font-normal text-white mb-2">Days to full</h3>
+                  <p className="text-gray-300 text-sm">ROI payback</p>
+                  
+                  {/* <div className="absolute -top-3 -right-3 w-8 h-8 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center text-white text-sm animate-bounce delay-500">
+                    ⚡
+                  </div> */}
+                </div>
+              </div>
+
+              {/* Metric 4: 14+ Days Early Warning */}
+              <div className="relative group">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 rounded-3xl blur opacity-75 group-hover:opacity-100 transition duration-1000"></div>
+                <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-center h-full border border-gray-700">
+                  <div className="mb-6">
+                    <div className="text-6xl md:text-6xl font-thin bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent mb-2">
+                      14+
+                    </div>
+                    <div className="flex justify-center mb-4">
+                      <div className="flex space-x-1">
+                        {[...Array(5)].map((_, i) => (
+                          <div key={i} className={`w-2 h-2 rounded-full ${i < 4 ? 'bg-orange-500' : 'bg-gray-600'} animate-pulse`} style={{animationDelay: `${i * 200}ms`}}></div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <h3 className="text-lg font-normal text-white mb-2">Days early warning</h3>
+                  <p className="text-gray-300 text-sm">on risks</p>
+                  
+                  {/* <div className="absolute -top-3 -right-3 w-8 h-8 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center text-white text-sm animate-bounce delay-700">
+                    🚨
+                  </div> */}
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom CTA */}
+            <div className="text-center mt-16">
+              <div className="inline-flex items-center space-x-4 bg-gradient-to-r from-purple-900/50 to-pink-900/50 border border-purple-500/30 rounded-full px-8 py-4">
+                <span className="text-gray-300">ROI Calculator:</span>
+                <span className="text-2xl font-thin bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">
+                  <strong>$78K </strong>
+                  saved annually
+                </span>
+                <span className="text-gray-400">per 50 engineers</span>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* Footer with CTA */}
