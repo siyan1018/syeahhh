@@ -508,9 +508,9 @@ export default function LandingPage() {
                     <div className="text-6xl md:text-6xl font-thin bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">
                       70%
                     </div>
-                    <div className="w-full bg-gray-700 rounded-full h-2 mb-4">
+                    {/* <div className="w-full bg-gray-700 rounded-full h-2 mb-4">
                       <div className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full animate-pulse" style={{width: '70%'}}></div>
-                    </div>
+                    </div> */}
                   </div>
                   <h3 className="text-lg font-normal text-white mb-2">Reduction in</h3>
                   <p className="text-gray-300 text-sm">manual PM work</p>
@@ -525,10 +525,10 @@ export default function LandingPage() {
                     <div className="text-6xl md:text-6xl font-thin bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent mb-2">
                       $25K
                     </div>
-                    <div className="flex justify-center items-center space-x-2 mb-4">
+                    {/* <div className="flex justify-center items-center space-x-2 mb-4">
                       <span className="text-green-400 text-sm">vs</span>
                       <span className="text-red-400 line-through text-sm">$90K</span>
-                    </div>
+                    </div> */}
                   </div>
                   <h3 className="text-lg font-normal text-white mb-2">Annual cost Vs</h3>
                   <p className="text-gray-300 text-sm">$90K human PM</p>
@@ -543,9 +543,9 @@ export default function LandingPage() {
                     <div className="text-6xl md:text-6xl font-thin bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent mb-2">
                       {'<60'}
                     </div>
-                    <div className="w-full bg-gray-700 rounded-full h-2 mb-4">
+                    {/* <div className="w-full bg-gray-700 rounded-full h-2 mb-4">
                       <div className="bg-gradient-to-r from-cyan-500 to-blue-500 h-2 rounded-full animate-pulse" style={{width: '85%'}}></div>
-                    </div>
+                    </div> */}
                   </div>
                   <h3 className="text-lg font-normal text-white mb-2">Days to full</h3>
                   <p className="text-gray-300 text-sm">ROI payback</p>
@@ -561,11 +561,11 @@ export default function LandingPage() {
                       14+
                     </div>
                     <div className="flex justify-center mb-4">
-                      <div className="flex space-x-1">
+                      {/* <div className="flex space-x-1">
                         {[...Array(5)].map((_, i) => (
                           <div key={i} className={`w-2 h-2 rounded-full ${i < 4 ? 'bg-orange-500' : 'bg-gray-600'} animate-pulse`} style={{animationDelay: `${i * 200}ms`}}></div>
                         ))}
-                      </div>
+                      </div> */}
                     </div>
                   </div>
                   <h3 className="text-lg font-normal text-white mb-2">Days early warning</h3>
