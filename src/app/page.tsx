@@ -226,6 +226,20 @@ export default function LandingPage() {
               </div>
             </div>
           </div>
+          <br />
+          <br />
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 font-thin">
+            
+            <span className="font-thin">AI Agents that scales {" "} 
+              <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-bold">
+                One{" "}
+              </span>
+                PM into {" "}
+                <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-bold">
+                  TEN{" "}
+                </span>
+              </span>
+          </h2>
         </section>
 
         {/* Cost Savings Section */}
@@ -344,17 +358,14 @@ export default function LandingPage() {
               </div>
             </div>
           </div>
-        </section>
-
-        {/* Footer */}
-        <footer className="px-6 lg:px-12 py-12 border-t border-gray-800 max-w-6xl mx-auto h-screen flex flex-col justify-center snap-start snap-always">
+          {/* Temp Footer */}
           <div className="flex flex-col md:flex-row justify-between items-center max-w-6xl mx-auto">
             <div className="flex items-center space-x-2 mb-4 md:mb-0">
               <Image src="/logo-white.png" alt="CortexWork Logo" width={24} height={24} />
               <span className="font-semibold">CortexWork</span>
             </div>
 
-            <div className="flex items-center space-x-6">
+            {/* <div className="flex items-center space-x-6">
               <Link href="#" className="text-gray-400 hover:text-white transition-colors">
                 &nbsp; Privacy Policy
               </Link>
@@ -371,6 +382,66 @@ export default function LandingPage() {
                 <Link href="#" className="text-gray-400 hover:text-white transition-colors">
                   <Github className="w-5 h-5" />
                 </Link>
+              </div>
+            </div> */}
+          </div>
+        </section>
+
+        {/* Footer with CTA */}
+        <footer className="relative snap-start snap-always max-h-screen mt-20">
+          {/* Purple gradient CTA section */}
+          <div className="bg-gradient-to-r from-purple-600 via-purple-500 to-purple-600 px-6 lg:px-12 py-16 lg:py-20">
+            <div className="max-w-4xl mx-auto text-center">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
+                Ready to End Status Meetings Forever?
+              </h2>
+
+              <p className="text-purple-100 text-lg md:text-xl mb-8 max-w-3xl mx-auto">
+                Join forward-thinking teams who are already building while their AI PM handles the chaos.
+              </p>
+
+              {/* Email signup form */}
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6 max-w-2xl mx-auto">
+                <input
+                  type="email"
+                  placeholder="Enter your work email"
+                  className="flex-1 px-6 py-4 rounded-full text-gray-800 placeholder-gray-400 text-lg outline-none ring-2 ring-white/50 min-w-0"
+                />
+                <Button className="bg-white text-purple-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold rounded-full whitespace-nowrap">
+                  Join Waitlist
+                </Button>
+              </div>
+
+              <p className="text-purple-200 text-sm">Free Scout scan available immediately. No credit card required.</p>
+            </div>
+          </div>
+
+          {/* Footer links section */}
+          <div className="px-6 lg:px-12 py-12 border-t border-gray-800 bg-black">
+            <div className="flex flex-col md:flex-row justify-between items-center max-w-6xl mx-auto">
+              <div className="flex items-center space-x-2 mb-4 md:mb-0">
+                <Image src="/logo-white.png" alt="CortexWork Logo" width={24} height={24} />
+                <span className="font-semibold">CortexWork</span>
+              </div>
+
+              <div className="flex items-center space-x-6">
+                <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+                  Privacy Policy
+                </Link>
+                <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+                  Terms of Use
+                </Link>
+                <div className="flex items-center space-x-4">
+                  <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+                    <Twitter className="w-5 h-5" />
+                  </Link>
+                  <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+                    <Linkedin className="w-5 h-5" />
+                  </Link>
+                  <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+                    <Github className="w-5 h-5" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
