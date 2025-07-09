@@ -22,7 +22,7 @@ export default function BlogPage() {
       {/* Content */}
       <div className="relative z-10">
         {/* Header */}
-        <header className="flex items-center justify-between p-6 lg:px-12 bg-white/90 dark:bg-black/80 backdrop-blur-sm theme-transition">
+        <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-6 lg:px-12 bg-white/90 dark:bg-black/80 backdrop-blur-sm theme-transition">
           <Link href="/" className="flex items-center space-x-2">
             <Image src="/logo-white.png" alt="CortexWork Logo" width={32} height={32} className="dark:block hidden" />
             <Image
@@ -49,7 +49,7 @@ export default function BlogPage() {
         </header>
 
         {/* Blog Content */}
-        <article className="max-w-4xl mx-auto px-6 lg:px-12 py-12">
+        <article className="max-w-4xl mx-auto px-6 lg:px-12 py-12 pt-24">
           {/* Blog Header */}
           <div className="text-center mb-16">
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
