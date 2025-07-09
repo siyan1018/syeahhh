@@ -3,32 +3,49 @@ import { ArrowRight, Twitter, Linkedin, Github } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import AnimatedText from "@/components/animated-text"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 export default function LandingPage() {
   return (
-    <div className="h-screen overflow-y-scroll scroll-smooth snap-y snap-mandatory bg-black text-white relative font-sans">
+    <div className="h-screen overflow-y-scroll scroll-smooth snap-y snap-mandatory bg-white dark:bg-black text-gray-900 dark:text-white relative font-sans theme-transition">
       {/* Background Images */}
       <div className="fixed inset-0 z-0">
-        <Image src="/wireframe-bg.png" alt="Wireframe background" fill className="object-cover opacity-60" priority />
-        <div className="absolute inset-0 bg-black/50" />
+        <Image
+          src="/wireframe-bg.png"
+          alt="Wireframe background"
+          fill
+          className="object-cover opacity-20 dark:opacity-60"
+          priority
+        />
+        <div className="absolute inset-0 bg-white/80 dark:bg-black/70" />
       </div>
 
       {/* Content */}
       <div className="relative z-10">
         {/* Header */}
-        <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-4 sm:p-6 lg:px-12 bg-black/80 backdrop-blur-sm">
+        <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-4 sm:p-6 lg:px-12 bg-white/90 dark:bg-black/80 backdrop-blur-sm theme-transition">
           <div className="flex items-center space-x-2">
-            <Image src="/logo-white.png" alt="CortexWork Logo" width={32} height={32} />
+            <Image src="/logo-white.png" alt="CortexWork Logo" width={32} height={32} className="dark:block hidden" />
+            <Image
+              src="/logo-white.png"
+              alt="CortexWork Logo"
+              width={32}
+              height={32}
+              className="dark:hidden block invert"
+            />
             <span className="text-xl font-semibold">CortexWork</span>
           </div>
-          <Link href="/blog">
-            <Button
-              variant="outline"
-              className="border-gray-600 text-gray-300 hover:bg-gray-700 hover:text-white bg-transparent"
-            >
-              Blog
-            </Button>
-          </Link>
+          <div className="flex items-center space-x-4">
+            <Link href="/blog">
+              <Button
+                variant="outline"
+                className="border-border text-gray-600 dark:text-gray-300 hover:bg-accent hover:text-accent-foreground bg-transparent theme-transition"
+              >
+                Blog
+              </Button>
+            </Link>
+            <ThemeToggle />
+          </div>
         </header>
 
         {/* Hero Section */}
@@ -36,7 +53,7 @@ export default function LandingPage() {
           {/* Looper Background - positioned at bottom of hero */}
           <div className="absolute -inset-x-[50vw] -inset-y-[20vh] -z-10">
             <div
-              className="absolute inset-0 opacity-100"
+              className="absolute inset-0 opacity-20 dark:opacity-100"
               style={{
                 backgroundImage: "url(/looper-bg.svg)",
                 backgroundSize: "120% 120%",
@@ -51,7 +68,7 @@ export default function LandingPage() {
           <div className="space-y-4 sm:space-y-6 lg:space-y-8">
             <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-thin mb-4 sm:mb-6 lg:mb-8 leading-tight">
               An{" "}
-              <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-normal">
+              <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-bold">
                 AI Agent
               </span>
               <br />
@@ -66,7 +83,7 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            <p className="text-gray-300 text-sm sm:text-base md:text-lg lg:text-xl mb-4 sm:mb-6 lg:mb-8 max-w-4xl mx-auto leading-relaxed px-4">
+            <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base md:text-lg lg:text-xl mb-4 sm:mb-6 lg:mb-8 max-w-4xl mx-auto leading-relaxed px-4">
               An AI Agent for{" "}
               <span className="bg-gradient-to-r from-purple-400 to-purple-600 bg-clip-text text-transparent font-extrabold">
                 Project Management
@@ -75,7 +92,7 @@ export default function LandingPage() {
               intelligence everywhere you need it.
             </p>
 
-            <p className="text-gray-400 text-base sm:text-lg md:text-xl lg:text-2xl px-4">
+            <p className="text-gray-600 dark:text-gray-300/80 text-base sm:text-lg md:text-xl lg:text-2xl px-4">
               Build a shared{" "}
               <span className="bg-gradient-to-r from-purple-400 to-purple-600 bg-clip-text text-transparent font-extrabold">
                 context
@@ -90,60 +107,57 @@ export default function LandingPage() {
           <div className="container mx-auto px-4 max-w-6xl">
             {/* Main Heading */}
             <div className="text-center mb-16">
-              {/* <h2 className="text-4xl md:text-6xl font-bold text-white mb-8">
-                The Project Management Chaos
-              </h2> */}
               <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 font-thin">
-                <span className="font-thin">The Project Management {" "}</span>
+                <span className="font-thin">The Project Management </span>
                 <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-bold">
-                 Chaos
+                  Chaos
                 </span>
               </h2>
-              <p className="text-lg md:text-xl text-gray-300 max-w-4xl mx-auto">
-                Your team drowns in context-hunting, meeting drag & rework. For every 30-50 engineers, you hire a{' '}
-                <span className="text-purple-400 font-semibold">$90K Project Manager</span>{' '}
-                just to chase status updates.
+              <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-4xl mx-auto">
+                Your team drowns in context-hunting, meeting drag & rework. For every 30-50 engineers, you hire a{" "}
+                <span className="text-purple-400 font-semibold">$90K Project Manager</span> just to chase status
+                updates.
               </p>
             </div>
 
             {/* Problem Cards Grid */}
-            {/* Problem Cards Grid - Enhanced Design */}
             <div className="grid md:grid-cols-3 gap-10 mb-12 max-w-5xl mx-auto">
               {/* Chaos Card */}
               <div className="relative group">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
-                <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-center h-full">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 rounded-2xl blur-sm opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                <div className="relative bg-white/95 dark:bg-black/80 backdrop-blur-sm rounded-3xl p-8 text-center h-full border border-border theme-transition">
                   {/* Custom Fire Icon */}
                   <div className="w-20 h-20 mx-auto mb-6 relative">
                     <div className="relative text-6xl">🔥</div>
                   </div>
-                  
+
                   <div className="bg-gradient-to-r from-red-500 to-orange-500 text-white px-6 py-2 rounded-full text-sm font-semibold mb-6 inline-block">
                     Data Scattered Everywhere
                   </div>
-                  
-                  <h3 className="text-4xl font-thin text-white mb-4">Chaos</h3>
-                  <p className="text-gray-300 leading-relaxed text-sm">
-                    Data scattered across GitHub, Jira, Slack, Figma, Notion. Multiple tools, multiple truths, zero clarity.
+
+                  <h3 className="text-4xl font-thin text-gray-900 dark:text-white mb-4">Chaos</h3>
+                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-sm">
+                    Data scattered across GitHub, Jira, Slack, Figma, Notion. Multiple tools, multiple truths, zero
+                    clarity.
                   </p>
                 </div>
               </div>
 
               {/* Burnout Card */}
               <div className="relative group">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
-                <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-center h-full">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 rounded-2xl blur-sm opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                <div className="relative bg-white/95 dark:bg-black/80 backdrop-blur-sm rounded-3xl p-8 text-center h-full border border-border theme-transition">
                   {/* Custom Burnout Icon */}
                   <div className="w-20 h-20 mx-auto mb-6 relative">
                     <div className="relative text-6xl">😵‍💫</div>
                   </div>
-                  
+
                   <div className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-6 py-2 rounded-full text-sm font-semibold mb-6 inline-block">
                     Meeting Overload
                   </div>
-                  
-                  <h3 className="text-4xl font-thin text-white mb-4">Burnout</h3>
-                  <p className="text-gray-300 leading-relaxed text-sm">
+
+                  <h3 className="text-4xl font-thin text-gray-900 dark:text-white mb-4">Burnout</h3>
+                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-sm">
                     Endless meetings to prep for meetings. Teams spend more time updating status than building product.
                   </p>
                 </div>
@@ -151,37 +165,26 @@ export default function LandingPage() {
 
               {/* Waste Card */}
               <div className="relative group">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
-                <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-center h-full">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 rounded-2xl blur-sm opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                <div className="relative bg-white/95 dark:bg-black/80 backdrop-blur-sm rounded-3xl p-8 text-center h-full border border-border theme-transition">
                   {/* Custom Waste Icon */}
                   <div className="w-20 h-20 mx-auto mb-6 relative">
                     <div className="relative text-6xl">💸</div>
                   </div>
-                  
+
                   <div className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-2 rounded-full text-sm font-semibold mb-6 inline-block">
                     ~30% IT Spend Lost
                   </div>
-                  
-                  <h3 className="text-4xl font-thin text-white mb-4">Waste</h3>
-                  <p className="text-gray-300 leading-relaxed text-sm">
-                    McKinsey found high-performer IT orgs free up{' '}
-                    <span className="text-purple-400 font-semibold">~30% of total IT spend</span>{' '}
-                    through better practices.
+
+                  <h3 className="text-4xl font-thin text-gray-900 dark:text-white mb-4">Waste</h3>
+                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-sm">
+                    McKinsey found high-performer IT orgs free up{" "}
+                    <span className="text-purple-400 font-semibold">~30% of total IT spend</span> through better
+                    practices.
                   </p>
                 </div>
               </div>
             </div>
-
-            {/* Cost Impact Card */}
-            {/* <div className="bg-gradient-to-r from-gray-900/80 to-gray-800/80 border border-gray-700 rounded-2xl p-8 text-center">
-              <h3 className="text-2xl md:text-3xl font-bold text-purple-400 mb-4">
-                The Real Cost for a 100-Engineer Team
-              </h3>
-              <p className="text-xl md:text-2xl text-gray-300">
-                <span className="text-purple-400 font-bold text-3xl md:text-4xl">$5.4M wasted annually</span>{' '}
-                on execution chaos, manual PM work, and project overruns.
-              </p>
-            </div> */}
           </div>
         </section>
 
@@ -190,22 +193,21 @@ export default function LandingPage() {
           <h2 className="text-2xl sm:text-4xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 font-thin">
             <span className="font-thin">Meet your</span>
             <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-bold">
-              {" "}AI Agents
+              {" "}
+              AI Agents
             </span>
-            {/* <span className="font-thin">stack</span> */}
           </h2>
-          <p className="text-gray-400 mb-6 sm:mb-8 lg:mb-12 text-sm sm:text-base">
+          <p className="text-gray-600 dark:text-gray-300 mb-6 sm:mb-8 lg:mb-12 text-sm sm:text-base">
             {"Everything you need, nothing you don't."}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             {/* Scout Card */}
             <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-r from-blue-400 via-purple-500 to-orange-400 p-[2px]">
-              <div className="bg-black/80 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 h-full">
+              <div className="bg-white/95 dark:bg-black/80 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 h-full theme-transition">
                 <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-bold mb-2 sm:mb-4 font-thin">
                   <span className="font-thin">Scout</span>
                 </h2>
-                {/* <h3 className="text-lg sm:text-xl lg:text-2xl font-bold mb-4 sm:mb-6 lg:mb-8 text-white">Scout</h3> */}
                 <div className="w-16 h-20 sm:w-20 sm:h-24 lg:w-20 lg:h-40 mx-auto mb-4 sm:mb-6 lg:mb-8 relative flex items-center justify-center">
                   <Image
                     src="/ai-agents-scout.png"
@@ -218,40 +220,43 @@ export default function LandingPage() {
                 <div className="bg-purple-600 text-white px-3 sm:px-4 py-1 sm:py-2 rounded-md text-xs sm:text-sm mb-3 sm:mb-4 lg:mb-6 inline-block">
                   Co-pilot for every IC
                 </div>
-                <p className="text-gray-400 text-xs sm:text-sm">Finds rotting tickets, fix stale data and track hidden blockers</p>
+                <p className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm">
+                  Finds rotting tickets, fix stale data and track hidden blockers
+                </p>
               </div>
             </div>
 
             {/* Sync Card */}
             <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-r from-blue-400 via-purple-500 to-orange-400 p-[2px]">
-              <div className="bg-black/80 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 h-full">
+              <div className="bg-white/95 dark:bg-black/80 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 h-full theme-transition">
                 <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-bold mb-2 sm:mb-4 font-thin">
                   <span className="font-thin">Sync</span>
                 </h2>
-                {/* <h3 className="text-lg sm:text-xl lg:text-2xl font-bold mb-4 sm:mb-6 lg:mb-8 text-white">Sync</h3> */}
-                  <div className="w-16 h-20 sm:w-20 sm:h-24 lg:w-30 lg:h-40 mx-auto mb-4 sm:mb-6 lg:mb-8 relative flex items-center justify-center">
-                    <Image
-                      src="/ai-agents-sync.png"
-                      alt="Sync Agent - Octopus with communication tools"
-                      width={80}
-                      height={80}
-                      className="object-contain sm:w-[100px] sm:h-[100px] lg:w-[160px] lg:h-[160px]"
-                    />
-                  </div>
+                <div className="w-16 h-20 sm:w-20 sm:h-24 lg:w-30 lg:h-40 mx-auto mb-4 sm:mb-6 lg:mb-8 relative flex items-center justify-center">
+                  <Image
+                    src="/ai-agents-sync.png"
+                    alt="Sync Agent - Octopus with communication tools"
+                    width={80}
+                    height={80}
+                    className="object-contain sm:w-[100px] sm:h-[100px] lg:w-[160px] lg:h-[160px]"
+                  />
+                </div>
                 <div className="bg-cyan-600 text-white px-3 sm:px-4 py-1 sm:py-2 rounded-md text-xs sm:text-sm mb-3 sm:mb-4 lg:mb-6 inline-block">
                   Assistant to every PM
                 </div>
-                <p className="text-gray-400 text-xs sm:text-sm">Auto-aligns Jira, GitHub, <br />Slack in real-time</p>
+                <p className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm">
+                  Auto-aligns Jira, GitHub, <br />
+                  Slack in real-time
+                </p>
               </div>
             </div>
 
             {/* Sense Card */}
             <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-r from-blue-400 via-purple-500 to-orange-400 p-[2px] sm:col-span-2 lg:col-span-1">
-              <div className="bg-black/80 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 h-full">
+              <div className="bg-white/95 dark:bg-black/80 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 h-full theme-transition">
                 <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-3]4xl font-bold mb-2 sm:mb-4 font-thin">
                   <span className="font-thin">Sense</span>
                 </h2>
-                {/* <h3 className="text-lg sm:text-xl lg:text-2xl font-bold mb-4 sm:mb-6 lg:mb-8 text-white">Sense</h3> */}
                 <div className="w-16 h-20 sm:w-20 sm:h-24 lg:w-20 lg:h-40 mx-auto mb-4 sm:mb-6 lg:mb-8 relative flex items-center justify-center">
                   <Image
                     src="/ai-agents-sense.png"
@@ -264,23 +269,27 @@ export default function LandingPage() {
                 <div className="bg-red-500 text-white px-3 sm:px-4 py-1 sm:py-2 rounded-md text-xs sm:text-sm mb-3 sm:mb-4 lg:mb-6 inline-block">
                   Control tower for Execs
                 </div>
-                <p className="text-gray-400 text-xs sm:text-sm">Predicts delays <strong>14+ days </strong><br />before they happen</p>
+                <p className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm">
+                  Predicts delays <strong>14+ days </strong>
+                  <br />
+                  before they happen
+                </p>
               </div>
             </div>
           </div>
           <br />
           <br />
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 font-thin">
-            
-            <span className="font-thin">AI Agents that scales {" "} 
+            <span className="font-thin">
+              AI Agents that scales{" "}
               <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-bold">
                 One{" "}
               </span>
-                PM into {" "}
-                <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-bold">
-                  TEN{" "}
-                </span>
+              PM into{" "}
+              <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-bold">
+                TEN{" "}
               </span>
+            </span>
           </h2>
         </section>
 
@@ -297,7 +306,7 @@ export default function LandingPage() {
               </span>
             </h2>
           </div>
-          
+
           <div className="text-left mb-8 sm:mb-12 lg:mb-16 pl-[20%]">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-normal leading-tight">
               <span className="bg-gradient-to-r from-cyan-400 to-cyan-300 bg-clip-text text-transparent">
@@ -323,29 +332,33 @@ export default function LandingPage() {
             {/* Right Column - Content */}
             <div className="space-y-6 sm:space-y-8 lg:space-y-12 order-2">
               <div>
-                <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 lg:mb-4 text-white">
+                <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 lg:mb-4 text-gray-900 dark:text-white">
                   behavioural change
                 </h3>
-                <p className="text-gray-400 text-sm sm:text-base lg:text-lg leading-relaxed">
-                  {"Your ICs, PMs, and execs keep working the way they already do. We don't expect them to adapt to Cortex. Cortex adapts to them."}
+                <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base lg:text-lg leading-relaxed">
+                  {
+                    "Your ICs, PMs, and execs keep working the way they already do. We don't expect them to adapt to Cortex. Cortex adapts to them."
+                  }
                 </p>
               </div>
-              
+
               <div>
-                <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 lg:mb-4 text-white">
+                <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 lg:mb-4 text-gray-900 dark:text-white">
                   tools replacement
                 </h3>
-                <p className="text-gray-400 text-sm sm:text-base lg:text-lg leading-relaxed">
-                  Everything stays exactly where it is. Jira, GitHub, Slack - all of it. Cortex just plugs into the flow.
+                <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base lg:text-lg leading-relaxed">
+                  Everything stays exactly where it is. Jira, GitHub, Slack - all of it. Cortex just plugs into the
+                  flow.
                 </p>
               </div>
-              
+
               <div>
-                <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 lg:mb-4 text-white">
+                <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 lg:mb-4 text-gray-900 dark:text-white">
                   overhead
                 </h3>
-                <p className="text-gray-400 text-sm sm:text-base lg:text-lg leading-relaxed">
-                  Engineers build, Agents update. Removes up-to 70 % of manual PM grunt work, pays back in {"<"} 60 days.
+                <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base lg:text-lg leading-relaxed">
+                  Engineers build, Agents update. Removes up-to 70 % of manual PM grunt work, pays back in {"<"} 60
+                  days.
                 </p>
               </div>
             </div>
@@ -357,20 +370,22 @@ export default function LandingPage() {
           <div className="text-center mb-12">
             <h2 className="text-2xl sm:text-4xl md:text-4xl lg:text-5xl font-bold mb-4">
               <span className="bg-gradient-to-r from-cyan-400 to-green-400 bg-clip-text text-transparent">$$$</span>{" "}
-              <span className="font-light">Waste for a </span>
+              <span className="font-thin">Waste for a </span>
               <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">100</span>{" "}
-              <span className="font-light">engineer </span>
+              <span className="font-thin">engineer </span>
               <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">team</span>
             </h2>
-            <p className="text-gray-400 mb-8 text-xl">{"McKinsey's 'best-in-class' benchmark"}</p>
-            <p className="text-gray-300 text-sm max-w-2xl mx-auto mb-12">
-              {"McKinsey's 2024 tech productivity study found that high-performers (1 orgs free up 4-30 % of their total IT spend through better engineering practices, automation, and tighter cross-functional ways of working"}
+            <p className="text-gray-600 dark:text-gray-300 mb-8 text-xl">{"McKinsey's 'best-in-class' benchmark"}</p>
+            <p className="text-gray-600 dark:text-gray-300 text-sm max-w-2xl mx-auto mb-12">
+              {
+                "McKinsey's 2024 tech productivity study found that high-performers (1 orgs free up 4-30 % of their total IT spend through better engineering practices, automation, and tighter cross-functional ways of working"
+              }
             </p>
           </div>
 
           <div className="space-y-8">
             {/* Context Hunting Row */}
-            <div className="bg-gray-900/30 rounded-lg p-6 backdrop-blur-sm">
+            <div className="bg-white/60 dark:bg-gray-900/30 rounded-lg p-6 backdrop-blur-sm border border-border theme-transition">
               <div className="flex items-center justify-between">
                 {/* Column 1: Percentage */}
                 <div className="flex items-center justify-center w-20">
@@ -379,18 +394,18 @@ export default function LandingPage() {
 
                 {/* Arrow 1 */}
                 <div className="flex items-center justify-center px-4">
-                  <ArrowRight className="text-gray-400 w-6 h-6" />
+                  <ArrowRight className="text-gray-600 dark:text-gray-300 w-6 h-6" />
                 </div>
 
                 {/* Column 2: Description */}
                 <div className="w-64 px-4">
-                  <h3 className="font-semibold text-white">Context hunting</h3>
-                  <p className="text-gray-400 text-sm">Time spent finding information</p>
+                  <h3 className="font-semibold text-gray-900 dark:text-white">Context hunting</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">Time spent finding information</p>
                 </div>
 
                 {/* Arrow 2 */}
                 <div className="flex items-center justify-center px-4">
-                  <ArrowRight className="text-gray-400 w-6 h-6" />
+                  <ArrowRight className="text-gray-600 dark:text-gray-300 w-6 h-6" />
                 </div>
 
                 {/* Column 3: Before Cost */}
@@ -412,7 +427,7 @@ export default function LandingPage() {
             </div>
 
             {/* Meetings Row */}
-            <div className="bg-gray-900/30 rounded-lg p-6 backdrop-blur-sm">
+            <div className="bg-white/60 dark:bg-gray-900/30 rounded-lg p-6 backdrop-blur-sm border border-border theme-transition">
               <div className="flex items-center justify-between">
                 {/* Column 1: Percentage */}
                 <div className="flex items-center justify-center w-20">
@@ -421,18 +436,18 @@ export default function LandingPage() {
 
                 {/* Arrow 1 */}
                 <div className="flex items-center justify-center px-4">
-                  <ArrowRight className="text-gray-400 w-6 h-6" />
+                  <ArrowRight className="text-gray-600 dark:text-gray-300 w-6 h-6" />
                 </div>
 
                 {/* Column 2: Description */}
                 <div className="w-64 px-4">
-                  <h3 className="font-semibold text-white">Meetings</h3>
-                  <p className="text-gray-400 text-sm">Time spent in unproductive meetings</p>
+                  <h3 className="font-semibold text-gray-900 dark:text-white">Meetings</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">Time spent in unproductive meetings</p>
                 </div>
 
                 {/* Arrow 2 */}
                 <div className="flex items-center justify-center px-4">
-                  <ArrowRight className="text-gray-400 w-6 h-6" />
+                  <ArrowRight className="text-gray-600 dark:text-gray-300 w-6 h-6" />
                 </div>
 
                 {/* Column 3: Before Cost */}
@@ -467,8 +482,6 @@ export default function LandingPage() {
               </div>
             </div>
           </div>
-
-          
         </section>
 
         {/* ROI Section - Enhanced with Animations */}
@@ -483,105 +496,86 @@ export default function LandingPage() {
           <div className="container mx-auto px-4 max-w-7xl relative z-10">
             {/* Main Heading */}
             <div className="text-center mb-16">
-              <h2 className="text-2xl sm:text-4xl md:text-4xl lg:text-5xl font-thin text-white mb-8">
-                The ROI is{' '}
-                <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 font-normal bg-clip-text text-transparent animate-pulse">
+              <h2 className="text-2xl sm:text-4xl md:text-4xl lg:text-5xl font-thin text-gray-900 dark:text-white mb-8">
+                The ROI is{" "}
+                <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 font-bold bg-clip-text text-transparent animate-pulse">
                   Immediate
                 </span>
               </h2>
-              <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto">
-                Stop paying{' '}
-                <span className="text-red-400 font-thin line-through">$90K</span>{' '}
-                for human PMs to chase status. <br />Get AI PM Agent capabilities at{' '}
-                <span className="text-green-400 font-bold">1/10th </span>the cost.
+              <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-4xl mx-auto">
+                Stop paying <span className="text-red-400 font-thin line-through">$90K</span> for human PMs to chase
+                status. <br />
+                Get AI PM Agent capabilities at <span className="text-green-400 font-bold">1/10th </span>the cost.
               </p>
             </div>
 
             {/* ROI Metrics Grid */}
             <div className="grid md:grid-cols-4 gap-8 max-w-6xl mx-auto">
-              {/* Your existing cards remain the same */}
               {/* Metric 1: 70% Reduction */}
               <div className="relative group">
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-500 via-pink-500 to-purple-600 rounded-3xl blur opacity-75 group-hover:opacity-100 transition duration-1000"></div>
-                <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-center h-full border border-gray-700">
+                <div className="relative bg-white/95 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 backdrop-blur-sm rounded-3xl p-8 text-center h-full border border-border theme-transition">
                   <div className="mb-6">
                     <div className="text-6xl md:text-6xl font-thin bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">
                       70%
                     </div>
-                    {/* <div className="w-full bg-gray-700 rounded-full h-2 mb-4">
-                      <div className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full animate-pulse" style={{width: '70%'}}></div>
-                    </div> */}
                   </div>
-                  <h3 className="text-lg font-normal text-white mb-2">Reduction in</h3>
-                  <p className="text-gray-300 text-sm">manual PM work</p>
+                  <h3 className="text-lg font-normal text-gray-900 dark:text-white mb-2">Reduction in</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">manual PM work</p>
                 </div>
               </div>
 
               {/* Metric 2: $25K Cost */}
               <div className="relative group">
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 rounded-3xl blur opacity-75 group-hover:opacity-100 transition duration-1000"></div>
-                <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-center h-full border border-gray-700">
+                <div className="relative bg-white/95 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 backdrop-blur-sm rounded-3xl p-8 text-center h-full border border-border theme-transition">
                   <div className="mb-6">
                     <div className="text-6xl md:text-6xl font-thin bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent mb-2">
                       $25K
                     </div>
-                    {/* <div className="flex justify-center items-center space-x-2 mb-4">
-                      <span className="text-green-400 text-sm">vs</span>
-                      <span className="text-red-400 line-through text-sm">$90K</span>
-                    </div> */}
                   </div>
-                  <h3 className="text-lg font-normal text-white mb-2">Annual cost Vs</h3>
-                  <p className="text-gray-300 text-sm">$90K human PM</p>
+                  <h3 className="text-lg font-normal text-gray-900 dark:text-white mb-2">Annual cost Vs</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">$90K human PM</p>
                 </div>
               </div>
 
               {/* Metric 3: <60 Days Payback */}
               <div className="relative group">
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-500 rounded-3xl blur opacity-75 group-hover:opacity-100 transition duration-1000"></div>
-                <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-center h-full border border-gray-700">
+                <div className="relative bg-white/95 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 backdrop-blur-sm rounded-3xl p-8 text-center h-full border border-border theme-transition">
                   <div className="mb-6">
                     <div className="text-6xl md:text-6xl font-thin bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent mb-2">
-                      {'<60'}
+                      {"<60"}
                     </div>
-                    {/* <div className="w-full bg-gray-700 rounded-full h-2 mb-4">
-                      <div className="bg-gradient-to-r from-cyan-500 to-blue-500 h-2 rounded-full animate-pulse" style={{width: '85%'}}></div>
-                    </div> */}
                   </div>
-                  <h3 className="text-lg font-normal text-white mb-2">Days to full</h3>
-                  <p className="text-gray-300 text-sm">ROI payback</p>
+                  <h3 className="text-lg font-normal text-gray-900 dark:text-white mb-2">Days to full</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">ROI payback</p>
                 </div>
               </div>
 
               {/* Metric 4: 14+ Days Early Warning */}
               <div className="relative group">
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 rounded-3xl blur opacity-75 group-hover:opacity-100 transition duration-1000"></div>
-                <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-center h-full border border-gray-700">
+                <div className="relative bg-white/95 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 backdrop-blur-sm rounded-3xl p-8 text-center h-full border border-border theme-transition">
                   <div className="mb-6">
                     <div className="text-6xl md:text-6xl font-thin bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent mb-2">
                       14+
                     </div>
-                    <div className="flex justify-center mb-4">
-                      {/* <div className="flex space-x-1">
-                        {[...Array(5)].map((_, i) => (
-                          <div key={i} className={`w-2 h-2 rounded-full ${i < 4 ? 'bg-orange-500' : 'bg-gray-600'} animate-pulse`} style={{animationDelay: `${i * 200}ms`}}></div>
-                        ))}
-                      </div> */}
-                    </div>
                   </div>
-                  <h3 className="text-lg font-normal text-white mb-2">Days early warning</h3>
-                  <p className="text-gray-300 text-sm">on risks</p>
+                  <h3 className="text-lg font-normal text-gray-900 dark:text-white mb-2">Days early warning</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">on risks</p>
                 </div>
               </div>
             </div>
 
             {/* Bottom CTA */}
             <div className="text-center mt-16">
-              <div className="inline-flex items-center space-x-4 bg-gradient-to-r from-purple-900/50 to-pink-900/50 border border-purple-500/30 rounded-full px-8 py-4">
-                <span className="text-gray-300">ROI Calculator:</span>
+              <div className="inline-flex items-center space-x-4 bg-card/50 dark:bg-gradient-to-r dark:from-purple-900/50 dark:to-pink-900/50 border border-border dark:border-purple-500/30 rounded-full px-8 py-4 theme-transition">
+                <span className="text-gray-600 dark:text-gray-300">ROI Calculator:</span>
                 <span className="text-2xl font-thin bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">
                   <strong>$78K </strong>saved annually
                 </span>
-                <span className="text-gray-400">per 50 engineers</span>
+                <span className="text-gray-600 dark:text-gray-300">per 50 engineers</span>
               </div>
             </div>
           </div>
@@ -617,28 +611,56 @@ export default function LandingPage() {
           </div>
 
           {/* Footer links section */}
-          <div className="px-6 lg:px-12 py-12 border-t border-gray-800 bg-black">
+          <div className="px-6 lg:px-12 py-12 border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-black theme-transition">
             <div className="flex flex-col md:flex-row justify-between items-center max-w-6xl mx-auto">
               <div className="flex items-center space-x-2 mb-4 md:mb-0">
-                <Image src="/logo-white.png" alt="CortexWork Logo" width={24} height={24} />
+                <Image
+                  src="/logo-white.png"
+                  alt="CortexWork Logo"
+                  width={24}
+                  height={24}
+                  className="dark:block hidden"
+                />
+                <Image
+                  src="/logo-white.png"
+                  alt="CortexWork Logo"
+                  width={24}
+                  height={24}
+                  className="dark:hidden block invert"
+                />
                 <span className="font-semibold">CortexWork</span>
               </div>
 
               <div className="flex items-center space-x-6">
-                <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+                <Link
+                  href="#"
+                  className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+                >
                   Privacy Policy
                 </Link>
-                <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+                <Link
+                  href="#"
+                  className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+                >
                   Terms of Use
                 </Link>
                 <div className="flex items-center space-x-4">
-                  <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+                  <Link
+                    href="#"
+                    className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+                  >
                     <Twitter className="w-5 h-5" />
                   </Link>
-                  <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+                  <Link
+                    href="#"
+                    className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+                  >
                     <Linkedin className="w-5 h-5" />
                   </Link>
-                  <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+                  <Link
+                    href="#"
+                    className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+                  >
                     <Github className="w-5 h-5" />
                   </Link>
                 </div>
