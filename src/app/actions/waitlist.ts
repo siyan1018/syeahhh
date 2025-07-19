@@ -205,7 +205,7 @@ async function sendConfirmationEmail(data: WaitlistData) {
           <!-- Header -->
           <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px 30px; border-radius: 10px; color: white; text-align: center; margin-bottom: 30px;">
             <h1 style="margin: 0 0 10px 0; font-size: 28px;">Welcome to CortexWork! 🎉</h1>
-            <p style="margin: 0; font-size: 16px; opacity: 0.9;">You're now on the waitlist for the future of project management</p>
+            <p style="margin: 0; font-size: 16px; opacity: 0.9;">You are now on the waitlist for the future of project management</p>
           </div>
           
           <!-- Main Content -->
@@ -217,7 +217,7 @@ async function sendConfirmationEmail(data: WaitlistData) {
                 <div style="background: #667eea; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; flex-shrink: 0;">1</div>
                 <div>
                   <h3 style="margin: 0 0 8px 0; color: #333;">Free Scout Scan</h3>
-                  <p style="margin: 0; color: #666; line-height: 1.5;">We'll analyze your current project management setup and identify hidden inefficiencies - completely free.</p>
+                  <p style="margin: 0; color: #666; line-height: 1.5;">We will analyze your current project management setup and identify hidden inefficiencies - completely free.</p>
                 </div>
               </div>
               
@@ -233,7 +233,7 @@ async function sendConfirmationEmail(data: WaitlistData) {
                 <div style="background: #667eea; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; flex-shrink: 0;">3</div>
                 <div>
                   <h3 style="margin: 0 0 8px 0; color: #333;">Shape the Product</h3>
-                  <p style="margin: 0; color: #666; line-height: 1.5;">Your feedback will directly influence CortexWork's development. Help us build the perfect AI PM for your team.</p>
+                  <p style="margin: 0; color: #666; line-height: 1.5;">Your feedback will directly influence CortexWork/'s development. Help us build the perfect AI PM for your team.</p>
                 </div>
               </div>
             </div>
