@@ -116,7 +116,7 @@ async function submitToGoogleForm(data: WaitlistData) {
     })
 
     console.log("✅ Successfully submitted to Google Form")
-  } catch (_error) {
+  } catch {
     console.error("❌ Failed to submit to Google Form")
   }
 }
@@ -298,7 +298,7 @@ async function getSignupCount(): Promise<number> {
     const fileContent = await readFile(filePath, "utf-8")
     const data = JSON.parse(fileContent)
     return data.length
-  } catch (_error) {
+  } catch {
     return 0
   }
 }
@@ -319,7 +319,7 @@ async function updateEmailStatus(email: string, emailSent: boolean) {
       entry.emailSentAt = new Date().toISOString()
       await writeFile(filePath, JSON.stringify(data, null, 2))
     }
-  } catch (_error) {
-    console.error("Failed to update email status:", _error)
+  } catch {
+    console.error("Failed to update email status")
   }
 }
