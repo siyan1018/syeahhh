@@ -116,8 +116,8 @@ async function submitToGoogleForm(data: WaitlistData) {
     })
 
     console.log("✅ Successfully submitted to Google Form")
-  } catch (error) {
-    console.error("❌ Failed to submit to Google Form:", error)
+  } catch {
+    console.error("❌ Failed to submit to Google Form")
   }
 }
 

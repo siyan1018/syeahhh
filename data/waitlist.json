@@ -8,7 +8,7 @@
     "ipAddress": "hidden-for-privacy",
     "signupDate": "2025-07-19T12:40:24.512Z",
     "emailSent": true,
-    "emailSentAt": "2025-07-19T12:54:59.129Z"
+    "emailSentAt": "2025-07-19T12:57:34.485Z"
   },
   {
     "email": "g.chanchal@gmail.com",
@@ -59,6 +59,16 @@
     "userAgent": "unknown",
     "ipAddress": "hidden-for-privacy",
     "signupDate": "2025-07-19T12:54:57.332Z",
+    "emailSent": false
+  },
+  {
+    "email": "g.chanchal@gmail.com",
+    "timestamp": "2025-07-19T12:57:31.757Z",
+    "source": "landing-page",
+    "id": "1752929851827",
+    "userAgent": "unknown",
+    "ipAddress": "hidden-for-privacy",
+    "signupDate": "2025-07-19T12:57:31.827Z",
     "emailSent": false
   }
 ]
