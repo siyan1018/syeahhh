@@ -8,6 +8,47 @@
     "ipAddress": "hidden-for-privacy",
     "signupDate": "2025-07-19T12:40:24.512Z",
     "emailSent": true,
-    "emailSentAt": "2025-07-19T12:40:27.497Z"
+    "emailSentAt": "2025-07-19T12:50:36.905Z"
+  },
+  {
+    "email": "g.chanchal@gmail.com",
+    "timestamp": "2025-07-19T12:46:12.616Z",
+    "source": "landing-page",
+    "id": "1752929172680",
+    "userAgent": "unknown",
+    "ipAddress": "hidden-for-privacy",
+    "signupDate": "2025-07-19T12:46:12.680Z",
+    "emailSent": false
+  },
+  {
+    "email": "g.chanchal+1@gmail.com",
+    "timestamp": "2025-07-19T12:47:21.410Z",
+    "source": "landing-page",
+    "id": "1752929241483",
+    "userAgent": "unknown",
+    "ipAddress": "hidden-for-privacy",
+    "signupDate": "2025-07-19T12:47:21.483Z",
+    "emailSent": true,
+    "emailSentAt": "2025-07-19T12:47:23.996Z"
+  },
+  {
+    "email": "g.chanchal@gmail.com",
+    "timestamp": "2025-07-19T12:49:56.561Z",
+    "source": "landing-page",
+    "id": "1752929396629",
+    "userAgent": "unknown",
+    "ipAddress": "hidden-for-privacy",
+    "signupDate": "2025-07-19T12:49:56.629Z",
+    "emailSent": false
+  },
+  {
+    "email": "g.chanchal@gmail.com",
+    "timestamp": "2025-07-19T12:50:35.371Z",
+    "source": "landing-page",
+    "id": "1752929435437",
+    "userAgent": "unknown",
+    "ipAddress": "hidden-for-privacy",
+    "signupDate": "2025-07-19T12:50:35.438Z",
+    "emailSent": false
   }
 ]

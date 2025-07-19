@@ -69,7 +69,7 @@ export function WaitlistSignup({ className = "", variant = "default" }: Waitlist
       } else {
         setError(result.error || "Something went wrong. Please try again.")
       }
-    } catch (err) {
+    } catch {
       setError("Network error. Please check your connection and try again.")
     } finally {
       setIsSubmitting(false)

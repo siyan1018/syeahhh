@@ -1,7 +1,9 @@
 "use client"
 
+import type React from "react"
+
 import { useState, useEffect } from "react"
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 interface CarouselProps {
@@ -12,12 +14,12 @@ interface CarouselProps {
   autoPlayInterval?: number
 }
 
-export function Carousel({ 
-  children, 
-  className = "", 
-  showDots = true, 
-  autoPlay = false, 
-  autoPlayInterval = 3000 
+export function Carousel({
+  children,
+  className = "",
+  showDots = true,
+  autoPlay = false,
+  autoPlayInterval = 3000,
 }: CarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
 
@@ -26,29 +28,27 @@ export function Carousel({
   }
 
   const goToPrevious = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex === 0 ? children.length - 1 : prevIndex - 1
-    )
+    setCurrentIndex((prevIndex) => (prevIndex === 0 ? children.length - 1 : prevIndex - 1))
   }
 
   const goToNext = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex === children.length - 1 ? 0 : prevIndex + 1
-    )
+    setCurrentIndex((prevIndex) => (prevIndex === children.length - 1 ? 0 : prevIndex + 1))
   }
 
   useEffect(() => {
     if (autoPlay) {
-      const interval = setInterval(goToNext, autoPlayInterval)
+      const interval = setInterval(() => {
+        goToNext()
+      }, autoPlayInterval)
       return () => clearInterval(interval)
     }
-  }, [autoPlay, autoPlayInterval, currentIndex])
+  }, [autoPlay, autoPlayInterval])
 
   return (
     <div className={`relative ${className}`}>
       {/* Carousel Container */}
       <div className="overflow-hidden">
-        <div 
+        <div
           className="flex transition-transform duration-300 ease-in-out"
           style={{ transform: `translateX(-${currentIndex * 100}%)` }}
         >
@@ -69,7 +69,7 @@ export function Carousel({
       >
         <ChevronLeft className="h-4 w-4" />
       </Button>
-      
+
       <Button
         variant="outline"
         size="icon"
@@ -86,9 +86,7 @@ export function Carousel({
             <button
               key={index}
               className={`w-2 h-2 rounded-full transition-colors ${
-                index === currentIndex 
-                  ? 'bg-white' 
-                  : 'bg-white/30'
+                index === currentIndex ? "bg-white" : "bg-white/30"
               }`}
               onClick={() => goToSlide(index)}
             />
