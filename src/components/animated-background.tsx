@@ -185,28 +185,22 @@ export function AnimatedBackground() {
           filter: blur(80px);
         }
 
+        /* 🟣 PURPLE SPHERES - Adjust these opacity values to control purple intensity */
         .sphere-1 {
-          width: 60vw;
-          height: 60vw;
-          background: linear-gradient(40deg, rgba(147, 51, 234, 0.4), rgba(168, 85, 247, 0.25));
-          top: -30%;
+          width: 50vw;
+          height: 50vw;
+          /* 🔧 PURPLE CONTROL: Change 0.6 (higher = more purple, lower = less purple) */
+          background: linear-gradient(40deg, rgba(147, 51, 234, 0.6), rgba(168, 85, 247, 0.4));
+          top: -50%;
           left: -30%;
           animation: float-1 20s ease-in-out infinite alternate;
         }
 
-        .sphere-2 {
-          width: 65vw;
-          height: 65vw;
-          background: linear-gradient(240deg, rgba(34, 197, 94, 0.3), rgba(59, 130, 246, 0.25));
-          bottom: -35%;
-          right: -30%;
-          animation: float-2 25s ease-in-out infinite alternate;
-        }
-
         .sphere-3 {
-          width: 45vw;
-          height: 45vw;
-          background: linear-gradient(120deg, rgba(168, 85, 247, 0.25), rgba(34, 197, 94, 0.2));
+          width: 25vw;
+          height: 25vw;
+          /* 🔧 PURPLE CONTROL: Change 0.4 (higher = more purple, lower = less purple) */
+          background: linear-gradient(120deg, rgba(168, 85, 247, 0.4), rgba(34, 197, 94, 0.3));
           top: 30%;
           left: 5%;
           animation: float-3 30s ease-in-out infinite alternate;
@@ -215,17 +209,31 @@ export function AnimatedBackground() {
         .sphere-4 {
           width: 40vw;
           height: 40vw;
-          background: linear-gradient(80deg, rgba(59, 130, 246, 0.2), rgba(147, 51, 234, 0.15));
+          /* 🔧 PURPLE CONTROL: Change 0.25 (higher = more purple, lower = less purple) */
+          background: linear-gradient(80deg, rgba(59, 130, 246, 0.3), rgba(147, 51, 234, 0.25));
           top: -10%;
           right: 10%;
           animation: float-4 35s ease-in-out infinite alternate;
         }
 
+        /* 🟢 GREEN SPHERES - Adjust these opacity values to control green intensity */
+        .sphere-2 {
+          width: 45vw;
+          height: 45vw;
+          /* 🔧 GREEN CONTROL: Change 0.5 (higher = more green, lower = less green) */
+          background: linear-gradient(240deg, rgba(34, 197, 94, 0.5), rgba(59, 130, 246, 0.4));
+          bottom: -35%;
+          right: -30%;
+          animation: float-2 25s ease-in-out infinite alternate;
+        }
+
+        /* 🟣 CENTRAL PURPLE GLOW - Adjust this for overall purple intensity */
         .glow {
           position: absolute;
           width: 70vw;
           height: 70vh;
-          background: radial-gradient(circle, rgba(147, 51, 234, 0.12), transparent 70%);
+          /* 🔧 PURPLE GLOW CONTROL: Change 0.18 (higher = more purple glow, lower = less) */
+          background: radial-gradient(circle, rgba(147, 51, 234, 0.18), transparent 70%);
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%);
