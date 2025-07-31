@@ -6,6 +6,7 @@ import AnimatedText from "@/components/animated-text"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Carousel } from "@/components/carousel"
 import { WaitlistSignup } from "@/components/waitlist-signup"
+import { AnimatedBackground } from "@/components/animated-background"
 
 export default function LandingPage() {
   return (
@@ -25,7 +26,7 @@ export default function LandingPage() {
       {/* Content */}
       <div className="relative z-10">
         {/* Header */}
-        <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-4 sm:p-6 lg:px-12 bg-white/90 dark:bg-black/80 backdrop-blur-sm theme-transition">
+        <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-4 sm:p-6 lg:px-12 bg-transparent backdrop-blur-sm theme-transition">
           <div className="flex items-center space-x-2">
             <Image src="/logo-white.png" alt="CortexWork Logo" width={32} height={32} className="dark:block hidden" />
             <Image
@@ -65,20 +66,8 @@ export default function LandingPage() {
 
         {/* Hero Section */}
         <section className="relative px-4 sm:px-6 lg:px-12 text-center max-w-6xl mx-auto h-screen flex flex-col justify-center snap-start snap-always">
-          {/* Looper Background */}
-          <div className="absolute -inset-x-[50vw] -inset-y-[20vh] -z-10">
-            <div
-              className="absolute inset-0 opacity-20 dark:opacity-100"
-              style={{
-                backgroundImage: "url(/looper-bg.svg)",
-                backgroundSize: "120% 120%",
-                backgroundPosition: "center center",
-                backgroundRepeat: "no-repeat",
-                transform: "translateY(-30px) rotate(-25deg)",
-                top: "200px",
-              }}
-            />
-          </div>
+          {/* Animated Gradient Background */}
+          <AnimatedBackground />
 
           <div className="space-y-4 sm:space-y-6 lg:space-y-8">
             <h1 className="text-5xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-6xl font-thin mb-4 sm:mb-6 lg:mb-8 leading-tight">
@@ -140,7 +129,7 @@ export default function LandingPage() {
             {/* Problem Cards - Desktop Grid, Mobile Carousel */}
             <div className="hidden md:grid md:grid-cols-3 gap-10 mb-12 max-w-5xl mx-auto">
               {/* Chaos Card */}
-              <div className="relative group" >
+              <div className="relative group">
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 rounded-2xl blur-sm opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
                 <div className="relative bg-white/95 dark:bg-black/80 backdrop-blur-sm rounded-3xl p-8 text-center h-full border border-border theme-transition">
                   <div className="w-20 h-20 mx-auto mb-6 relative">
@@ -195,10 +184,10 @@ export default function LandingPage() {
             </div>
 
             {/* Mobile Carousel */}
-            <div className="md:hidden mb-12 " style={{margin: "2px"}}>
+            <div className="md:hidden mb-12 " style={{ margin: "2px" }}>
               <Carousel showDots={true} autoPlay={true} autoPlayInterval={4000}>
                 {/* Chaos Card */}
-                <div className="relative group mx-2" >
+                <div className="relative group mx-2">
                   <div className="absolute -inset-0.5 pt-8 bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 rounded-2xl blur-sm opacity-75"></div>
                   <div className="relative bg-white/95 pt-8 dark:bg-black/80 backdrop-blur-sm rounded-3xl p-6 text-center border border-border theme-transition">
                     <div className="w-16 h-16 mx-auto mb-4 relative">
@@ -510,7 +499,8 @@ export default function LandingPage() {
                 <div>
                   <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white">disruption</h3>
                   <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
-                    No training, no onboarding, no workflow changes. Cortex learns your patterns and integrates seamlessly.
+                    No training, no onboarding, no workflow changes. Cortex learns your patterns and integrates
+                    seamlessly.
                   </p>
                 </div>
               </div>
@@ -530,11 +520,9 @@ export default function LandingPage() {
                 </span>
               </h2>
             </div>
-
             <div className="text-left mb-8 sm:mb-12 lg:mb-16 pl-[20%]">
               <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-normal leading-tight">
-                <span
-                  className="bg-gradient-to-r from-cyan-400 to-cyan-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-cyan-400 to-cyan-300 bg-clip-text text-transparent">
                   Impactful
                 </span>{" "}
                 <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-thin">
@@ -546,7 +534,7 @@ export default function LandingPage() {
             {/* Two Column Layout - Always 2 columns, even on mobile */}
             <div className="grid grid-cols-[auto_1fr] lg:grid-cols-2 gap-4 lg:gap-16 items-center">
               {/* Left Column - Large "ZERO" - Rotated on mobile */}
-              <div className="flex justify-center lg:justify-end order-1 " >
+              <div className="flex justify-center lg:justify-end order-1 ">
                 <div className="text-6xl sm:text-7xl md:text-8xl lg:text-[100px] xl:text-[250px] 2xl:text-[180px] font-bold leading-none">
                   <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent block rotate-270 lg:rotate-0 origin-center">
                     ZERO
@@ -586,6 +574,7 @@ export default function LandingPage() {
                     days.
                   </p>
                 </div>
+
                 {/* <div>
                   <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 lg:mb-4 text-gray-900 dark:text-white">
                     disruption
@@ -886,16 +875,9 @@ export default function LandingPage() {
                 Join forward-thinking teams who are already building while their AI PM handles the chaos.
               </p>
 
-              {/* Email signup form */}
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-4 md:mb-6 max-w-2xl mx-auto px-4">
-                <input
-                  type="email"
-                  placeholder="Enter your work email"
-                  className="flex-1 px-4 md:px-6 py-3 md:py-4 rounded-full text-gray-800 placeholder-gray-400 text-base md:text-lg outline-none ring-2 ring-white/50 min-w-0"
-                />
-                <Button className="bg-white text-purple-600 hover:bg-gray-100 px-6 md:px-8 py-3 md:py-4 text-base md:text-lg font-semibold rounded-full whitespace-nowrap">
-                  Join Waitlist
-                </Button>
+              {/* Waitlist Signup */}
+              <div className="mb-4 md:mb-6">
+                <WaitlistSignup variant="footer" />
               </div>
 
               <p className="text-purple-200 text-sm">
