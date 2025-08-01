@@ -59,14 +59,14 @@ export function MeetingBreakerGame() {
   const [score, setScore] = useState(0)
   const [meetings, setMeetings] = useState<Meeting[]>([])
   const [particles, setParticles] = useState<Particle[]>([])
-  const [ballSpeed, setBallSpeed] = useState([1]) // Speed multiplier (0.33 to 3)
-  const gameLoopRef = useRef<number>()
+  const [ballSpeed, setBallSpeed] = useState([0.3]) // Speed multiplier (0.33 to 3)
+  const gameLoopRef = useRef<number | null>(null)
   const keysRef = useRef<{ [key: string]: boolean }>({})
   const mouseXRef = useRef<number>(0)
   const isMouseControlRef = useRef<boolean>(false)
 
   // 👇 SINGLE SIZE CONTROL - Change this number only! 👇
-  const GAME_SCALE = 2.4 // 1=small, 2=medium, 3=large, 4=current size, 5=huge
+  const GAME_SCALE = 2.6 // 1=small, 2=medium, 3=large, 4=current size, 5=huge
 
   // Memoize constants to prevent unnecessary re-renders
   const gameConstants = useMemo(() => {
@@ -636,7 +636,6 @@ export function MeetingBreakerGame() {
   }, [
     gameState,
     meetings,
-    score,
     particles,
     ballSpeed,
     gameConstants,
@@ -851,7 +850,6 @@ export function MeetingBreakerGame() {
             onChange={(e) => setBallSpeed([Number.parseFloat(e.target.value)])}
             className="w-32 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
           />
-          {/* <span className="text-white text-sm">{ballSpeed[0].toFixed(1)}x</span> */}
         </div>
 
         {/* Reset button in center */}
