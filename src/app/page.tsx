@@ -7,6 +7,7 @@ import { ThemeToggle } from "@/components/theme-toggle"
 import { Carousel } from "@/components/carousel"
 import { WaitlistSignup } from "@/components/waitlist-signup"
 import { AnimatedBackground } from "@/components/animated-background"
+import { MeetingBreakerGame } from "@/components/meeting-breaker-game"
 
 export default function LandingPage() {
   return (
@@ -28,7 +29,7 @@ export default function LandingPage() {
         {/* Header */}
         <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-4 sm:p-6 lg:px-12 bg-transparent backdrop-blur-sm theme-transition">
           <div className="flex items-center space-x-2">
-            <Image src="/logo-white.png" alt="CortexWork Logo" width={52} height={52} className="dark:block hidden" />
+            <Image src="/logo-white.png" alt="CortexWork Logo" width={32} height={32} className="dark:block hidden" />
             <Image
               src="/logo-white.png"
               alt="CortexWork Logo"
@@ -36,7 +37,7 @@ export default function LandingPage() {
               height={32}
               className="dark:hidden block invert"
             />
-            <span className="text-2xl font-semibold">CortexWork</span>
+            <span className="text-xl font-semibold">CortexWork</span>
           </div>
           <div className="flex items-center space-x-4">
             {/* Desktop Navigation */}
@@ -95,17 +96,14 @@ export default function LandingPage() {
               , that sits across your tools, understands context, tracks connections, and delivers real-time
               intelligence everywhere you need it.
             </p>
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-2 sm:mb-4 font-thin">
-              <span className="font-thin">
-                Build a shared{" "}
-                <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-bold">
-                  context{" "}
-                </span>
-                across tools.{" "}
-               
+
+            <p className="text-gray-600 dark:text-gray-300/80 text-base sm:text-lg md:text-xl lg:text-2xl px-4">
+              Build a shared{" "}
+              <span className="bg-gradient-to-r from-purple-400 to-purple-600 bg-clip-text text-transparent font-extrabold">
+                context
               </span>
-            </h2>
-            
+              , across tools.
+            </p>
           </div>
         </section>
 
@@ -246,6 +244,22 @@ export default function LandingPage() {
               </Carousel>
             </div>
           </div>
+        </section>
+
+        {/* Meeting Breaker Game Section */}
+        <section className="px-4 sm:px-6 lg:px-12 py-6 sm:py-12 lg:py-16 max-w-6xl mx-auto h-screen flex flex-col justify-center snap-start snap-always">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl sm:text-5xl md:text-5xl lg:text-6xl font-bold mb-2 sm:mb-4 font-thin text-left md:text-center">
+              <span className="font-thin">Break Free from</span>
+              <br className="sm:hidden" />
+              <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent font-bold">
+                {" "}
+                Meeting Hell
+              </span>
+            </h2>
+          </div>
+
+          <MeetingBreakerGame />
         </section>
 
         {/* AI Agent Stack */}
@@ -770,7 +784,9 @@ export default function LandingPage() {
             <div className="text-left md:text-center mb-8 md:mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-thin text-gray-900 dark:text-white mb-4 md:mb-8">
                 The ROI is <br className="sm:hidden" />
-                <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text font-normal text-transparent">Immediate</span>{" "}
+                <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 font-bold bg-clip-text text-transparent animate-pulse">
+                  Immediate
+                </span>
               </h2>
               <p className="text-lg md:text-xl lg:text-2xl text-gray-600 dark:text-gray-300 max-w-4xl mx-auto px-4">
                 Stop paying <span className="text-red-400 font-thin line-through">$90K</span> for human PMs to chase
@@ -860,7 +876,7 @@ export default function LandingPage() {
         </section>
 
         {/* Footer with CTA */}
-        <footer className="relative snap-start snap-always max-h-screen mt-20">
+        <footer className="relative snap-start snap-always mt-20 max-h-screen">
           {/* Purple gradient CTA section */}
           <div className="bg-gradient-to-r from-purple-600 via-purple-500 to-purple-600 px-6 lg:px-12 py-16 lg:py-20">
             <div className="max-w-4xl mx-auto text-center">
