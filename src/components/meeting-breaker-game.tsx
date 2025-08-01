@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState, useCallback } from "react"
+import { useEffect, useRef, useState, useCallback, useMemo } from "react"
 import { Button } from "@/components/ui/button"
 
 interface Meeting {
@@ -45,6 +45,13 @@ interface Particle {
   color: string
 }
 
+interface CollisionRect {
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
 export function MeetingBreakerGame() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [gameState, setGameState] = useState<"menu" | "countdown" | "playing" | "victory">("menu")
@@ -61,78 +68,100 @@ export function MeetingBreakerGame() {
   // 👇 SINGLE SIZE CONTROL - Change this number only! 👇
   const GAME_SCALE = 2.4 // 1=small, 2=medium, 3=large, 4=current size, 5=huge
 
-  // Everything below scales automatically - DO NOT EDIT
-  const BASE_WIDTH = 300
-  const BASE_HEIGHT = 200
-  const CANVAS_WIDTH = BASE_WIDTH * GAME_SCALE
-  const CANVAS_HEIGHT = BASE_HEIGHT * GAME_SCALE
-  const PADDLE_WIDTH = 30 * GAME_SCALE
-  const PADDLE_HEIGHT = 4 * GAME_SCALE
-  const BALL_RADIUS = 2 * GAME_SCALE
+  // Memoize constants to prevent unnecessary re-renders
+  const gameConstants = useMemo(() => {
+    const BASE_WIDTH = 300
+    const BASE_HEIGHT = 200
+    const CANVAS_WIDTH = BASE_WIDTH * GAME_SCALE
+    const CANVAS_HEIGHT = BASE_HEIGHT * GAME_SCALE
+    const PADDLE_WIDTH = 30 * GAME_SCALE
+    const PADDLE_HEIGHT = 4 * GAME_SCALE
+    const BALL_RADIUS = 2 * GAME_SCALE
 
-  // Calendar layout constants - all scale automatically
-  const HEADER_HEIGHT = 20 * GAME_SCALE
-  const TIME_COLUMN_WIDTH = 20 * GAME_SCALE
-  const DAY_WIDTH = (CANVAS_WIDTH - TIME_COLUMN_WIDTH) / 7
-  const HOUR_HEIGHT = 12.5 * GAME_SCALE
-  const CALENDAR_START_Y = HEADER_HEIGHT
+    // Calendar layout constants - all scale automatically
+    const HEADER_HEIGHT = 20 * GAME_SCALE
+    const TIME_COLUMN_WIDTH = 20 * GAME_SCALE
+    const DAY_WIDTH = (CANVAS_WIDTH - TIME_COLUMN_WIDTH) / 7
+    const HOUR_HEIGHT = 12.5 * GAME_SCALE
+    const CALENDAR_START_Y = HEADER_HEIGHT
+
+    return {
+      BASE_WIDTH,
+      BASE_HEIGHT,
+      CANVAS_WIDTH,
+      CANVAS_HEIGHT,
+      PADDLE_WIDTH,
+      PADDLE_HEIGHT,
+      BALL_RADIUS,
+      HEADER_HEIGHT,
+      TIME_COLUMN_WIDTH,
+      DAY_WIDTH,
+      HOUR_HEIGHT,
+      CALENDAR_START_Y,
+    }
+  }, [GAME_SCALE])
+
+  // Memoize static data
+  const staticData = useMemo(() => {
+    const days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
+    const dates = ["27", "28", "29", "30", "31", "1", "2"]
+    const hours = [
+      "7 AM",
+      "8 AM",
+      "9 AM",
+      "10 AM",
+      "11 AM",
+      "12 PM",
+      "1 PM",
+      "2 PM",
+      "3 PM",
+      "4 PM",
+      "5 PM",
+      "6 PM",
+      "7 PM",
+      "8 PM",
+      "9 PM",
+    ]
+
+    // Meeting templates with realistic calendar events
+    const meetingTemplates = [
+      { title: "Daily Standup", duration: 30, points: 30, color: "#1a73e8" },
+      { title: "Client Meeting", duration: 60, points: 60, color: "#d93025" },
+      { title: "Code Review", duration: 45, points: 45, color: "#137333" },
+      { title: "Planning Session", duration: 90, points: 90, color: "#f9ab00" },
+      { title: "Team Sync", duration: 30, points: 30, color: "#9c27b0" },
+      { title: "All Hands", duration: 60, points: 60, color: "#ff6d01" },
+      { title: "1:1 Meeting", duration: 30, points: 30, color: "#00acc1" },
+      { title: "Sprint Review", duration: 60, points: 60, color: "#7b1fa2" },
+      { title: "Design Review", duration: 45, points: 45, color: "#558b2f" },
+      { title: "Retrospective", duration: 60, points: 60, color: "#e91e63" },
+      { title: "Architecture Review", duration: 45, points: 45, color: "#795548" },
+      { title: "Product Demo", duration: 30, points: 30, color: "#607d8b" },
+      { title: "Stakeholder Update", duration: 60, points: 60, color: "#ff5722" },
+      { title: "Technical Discussion", duration: 45, points: 45, color: "#3f51b5" },
+      { title: "Project Kickoff", duration: 90, points: 90, color: "#009688" },
+      { title: "Weekly Check-in", duration: 30, points: 30, color: "#cddc39" },
+    ]
+
+    return { days, dates, hours, meetingTemplates }
+  }, [])
 
   const ball = useRef<Ball>({
-    x: CANVAS_WIDTH / 2,
-    y: CANVAS_HEIGHT - 15 * GAME_SCALE, // Fixed positioning
+    x: gameConstants.CANVAS_WIDTH / 2,
+    y: gameConstants.CANVAS_HEIGHT - 15 * GAME_SCALE,
     dx: 4 * ballSpeed[0],
     dy: -4 * ballSpeed[0],
-    radius: BALL_RADIUS,
+    radius: gameConstants.BALL_RADIUS,
   })
 
   const paddle = useRef<Paddle>({
-    x: CANVAS_WIDTH / 2 - PADDLE_WIDTH / 2,
-    y: CANVAS_HEIGHT - 8 * GAME_SCALE, // Fixed positioning
-    width: PADDLE_WIDTH,
-    height: PADDLE_HEIGHT,
+    x: gameConstants.CANVAS_WIDTH / 2 - gameConstants.PADDLE_WIDTH / 2,
+    y: gameConstants.CANVAS_HEIGHT - 8 * GAME_SCALE,
+    width: gameConstants.PADDLE_WIDTH,
+    height: gameConstants.PADDLE_HEIGHT,
     velocity: 0,
-    targetX: CANVAS_WIDTH / 2 - PADDLE_WIDTH / 2,
+    targetX: gameConstants.CANVAS_WIDTH / 2 - gameConstants.PADDLE_WIDTH / 2,
   })
-
-  const days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
-  const dates = ["27", "28", "29", "30", "31", "1", "2"]
-  const hours = [
-    "7 AM",
-    "8 AM",
-    "9 AM",
-    "10 AM",
-    "11 AM",
-    "12 PM",
-    "1 PM",
-    "2 PM",
-    "3 PM",
-    "4 PM",
-    "5 PM",
-    "6 PM",
-    "7 PM",
-    "8 PM",
-    "9 PM",
-  ]
-
-  // Meeting templates with realistic calendar events
-  const meetingTemplates = [
-    { title: "Daily Standup", duration: 30, points: 30, color: "#1a73e8" },
-    { title: "Client Meeting", duration: 60, points: 60, color: "#d93025" },
-    { title: "Code Review", duration: 45, points: 45, color: "#137333" },
-    { title: "Planning Session", duration: 90, points: 90, color: "#f9ab00" },
-    { title: "Team Sync", duration: 30, points: 30, color: "#9c27b0" },
-    { title: "All Hands", duration: 60, points: 60, color: "#ff6d01" },
-    { title: "1:1 Meeting", duration: 30, points: 30, color: "#00acc1" },
-    { title: "Sprint Review", duration: 60, points: 60, color: "#7b1fa2" },
-    { title: "Design Review", duration: 45, points: 45, color: "#558b2f" },
-    { title: "Retrospective", duration: 60, points: 60, color: "#e91e63" },
-    { title: "Architecture Review", duration: 45, points: 45, color: "#795548" },
-    { title: "Product Demo", duration: 30, points: 30, color: "#607d8b" },
-    { title: "Stakeholder Update", duration: 60, points: 60, color: "#ff5722" },
-    { title: "Technical Discussion", duration: 45, points: 45, color: "#3f51b5" },
-    { title: "Project Kickoff", duration: 90, points: 90, color: "#009688" },
-    { title: "Weekly Check-in", duration: 30, points: 30, color: "#cddc39" },
-  ]
 
   // Initialize meetings in calendar format
   const initializeMeetings = useCallback(() => {
@@ -140,7 +169,7 @@ export function MeetingBreakerGame() {
     let meetingId = 0
 
     // Create meetings for each day
-    days.forEach((day, dayIndex) => {
+    staticData.days.forEach((day, dayIndex) => {
       // Skip Sunday (day 0) to make it less crowded
       if (dayIndex === 0) return
 
@@ -155,15 +184,15 @@ export function MeetingBreakerGame() {
         // Simple random distribution across all hours, but avoid bottom 3 hours (6 PM - 9 PM)
         // This creates a safe zone for the ball to start
         do {
-          hourIndex = Math.floor(Math.random() * (hours.length - 5)) // Avoid last 5 hours for safety
+          hourIndex = Math.floor(Math.random() * (staticData.hours.length - 5)) // Avoid last 5 hours for safety
           attempts++
         } while (usedHours.has(hourIndex) && attempts < 20)
 
         // If we couldn't find a slot, skip this meeting
         if (attempts >= 20) continue
 
-        const template = meetingTemplates[Math.floor(Math.random() * meetingTemplates.length)]
-        const meetingHeight = (template.duration / 60) * HOUR_HEIGHT
+        const template = staticData.meetingTemplates[Math.floor(Math.random() * staticData.meetingTemplates.length)]
+        const meetingHeight = (template.duration / 60) * gameConstants.HOUR_HEIGHT
 
         // Mark hours as used based on meeting duration
         usedHours.add(hourIndex)
@@ -176,16 +205,16 @@ export function MeetingBreakerGame() {
 
         const meeting: Meeting = {
           id: `meeting-${meetingId++}`,
-          x: TIME_COLUMN_WIDTH + dayIndex * DAY_WIDTH + 4,
-          y: CALENDAR_START_Y + hourIndex * HOUR_HEIGHT + 2,
-          width: DAY_WIDTH - 8,
+          x: gameConstants.TIME_COLUMN_WIDTH + dayIndex * gameConstants.DAY_WIDTH + 4,
+          y: gameConstants.CALENDAR_START_Y + hourIndex * gameConstants.HOUR_HEIGHT + 2,
+          width: gameConstants.DAY_WIDTH - 8,
           height: meetingHeight - 4,
           duration: template.duration,
           points: template.points,
           color: template.color,
           broken: false,
           title: template.title,
-          time: hours[hourIndex],
+          time: staticData.hours[hourIndex],
           day: day,
         }
 
@@ -194,7 +223,7 @@ export function MeetingBreakerGame() {
     })
 
     setMeetings(newMeetings)
-  }, [])
+  }, [gameConstants, staticData])
 
   // Handle keyboard input
   useEffect(() => {
@@ -229,7 +258,7 @@ export function MeetingBreakerGame() {
       const mouseX = e.clientX - rect.left
 
       // Convert mouse position to canvas coordinates
-      const canvasMouseX = (mouseX / rect.width) * CANVAS_WIDTH
+      const canvasMouseX = (mouseX / rect.width) * gameConstants.CANVAS_WIDTH
 
       // Update mouse position and switch to mouse control
       mouseXRef.current = canvasMouseX
@@ -238,7 +267,7 @@ export function MeetingBreakerGame() {
       // Set target position for smooth mouse following
       paddle.current.targetX = Math.max(
         0,
-        Math.min(CANVAS_WIDTH - paddle.current.width, canvasMouseX - paddle.current.width / 2),
+        Math.min(gameConstants.CANVAS_WIDTH - paddle.current.width, canvasMouseX - paddle.current.width / 2),
       )
     }
 
@@ -266,20 +295,20 @@ export function MeetingBreakerGame() {
         canvas.removeEventListener("mouseleave", handleMouseLeave)
       }
     }
-  }, [gameState])
+  }, [gameState, gameConstants.CANVAS_WIDTH])
 
   // Collision detection
-  const checkCollision = (rect1: any, rect2: any) => {
+  const checkCollision = useCallback((rect1: CollisionRect, rect2: CollisionRect) => {
     return (
       rect1.x < rect2.x + rect2.width &&
       rect1.x + rect1.width > rect2.x &&
       rect1.y < rect2.y + rect2.height &&
       rect1.y + rect1.height > rect2.y
     )
-  }
+  }, [])
 
   // Create explosion particles
-  const createExplosion = (x: number, y: number, color: string) => {
+  const createExplosion = useCallback((x: number, y: number, color: string) => {
     const newParticles: Particle[] = []
     const particleCount = 12
 
@@ -299,80 +328,83 @@ export function MeetingBreakerGame() {
     }
 
     setParticles((prev) => [...prev, ...newParticles])
-  }
+  }, [])
 
   // Draw calendar grid
-  const drawCalendarGrid = (ctx: CanvasRenderingContext2D) => {
-    // Background
-    ctx.fillStyle = "#202124"
-    ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT)
+  const drawCalendarGrid = useCallback(
+    (ctx: CanvasRenderingContext2D) => {
+      // Background
+      ctx.fillStyle = "#202124"
+      ctx.fillRect(0, 0, gameConstants.CANVAS_WIDTH, gameConstants.CANVAS_HEIGHT)
 
-    // Header background
-    ctx.fillStyle = "#2d2e30"
-    ctx.fillRect(0, 0, CANVAS_WIDTH, HEADER_HEIGHT)
+      // Header background
+      ctx.fillStyle = "#2d2e30"
+      ctx.fillRect(0, 0, gameConstants.CANVAS_WIDTH, gameConstants.HEADER_HEIGHT)
 
-    // Draw days header
-    ctx.fillStyle = "#e8eaed"
-    ctx.font = `${3.5 * GAME_SCALE}px Arial`
-    ctx.textAlign = "center"
-
-    days.forEach((day, index) => {
-      const x = TIME_COLUMN_WIDTH + index * DAY_WIDTH + DAY_WIDTH / 2
-      ctx.fillText(day, x, 6.25 * GAME_SCALE)
-
-      // Date numbers
-      ctx.font = `${6 * GAME_SCALE}px Arial`
-      if (index === 5) {
-        // Friday (today)
-        ctx.fillStyle = "#1a73e8"
-        ctx.beginPath()
-        ctx.arc(x, 12.5 * GAME_SCALE, 4.5 * GAME_SCALE, 0, Math.PI * 2)
-        ctx.fill()
-        ctx.fillStyle = "#ffffff"
-      } else {
-        ctx.fillStyle = "#e8eaed"
-      }
-      ctx.fillText(dates[index], x, 13.75 * GAME_SCALE)
+      // Draw days header
       ctx.fillStyle = "#e8eaed"
       ctx.font = `${3.5 * GAME_SCALE}px Arial`
-    })
+      ctx.textAlign = "center"
 
-    // GMT timezone
-    ctx.fillStyle = "#9aa0a6"
-    ctx.font = `${3 * GAME_SCALE}px Arial`
-    ctx.textAlign = "left"
-    ctx.fillText("GMT+05:30", 2.5 * GAME_SCALE, 5 * GAME_SCALE)
+      staticData.days.forEach((day, index) => {
+        const x = gameConstants.TIME_COLUMN_WIDTH + index * gameConstants.DAY_WIDTH + gameConstants.DAY_WIDTH / 2
+        ctx.fillText(day, x, 6.25 * GAME_SCALE)
 
-    // Vertical lines (day separators)
-    ctx.strokeStyle = "#3c4043"
-    ctx.lineWidth = 1
-    for (let i = 0; i <= 7; i++) {
-      const x = TIME_COLUMN_WIDTH + i * DAY_WIDTH
-      ctx.beginPath()
-      ctx.moveTo(x, HEADER_HEIGHT)
-      ctx.lineTo(x, CANVAS_HEIGHT - 12 * GAME_SCALE) // Leave space for paddle
-      ctx.stroke()
-    }
+        // Date numbers
+        ctx.font = `${6 * GAME_SCALE}px Arial`
+        if (index === 5) {
+          // Friday (today)
+          ctx.fillStyle = "#1a73e8"
+          ctx.beginPath()
+          ctx.arc(x, 12.5 * GAME_SCALE, 4.5 * GAME_SCALE, 0, Math.PI * 2)
+          ctx.fill()
+          ctx.fillStyle = "#ffffff"
+        } else {
+          ctx.fillStyle = "#e8eaed"
+        }
+        ctx.fillText(staticData.dates[index], x, 13.75 * GAME_SCALE)
+        ctx.fillStyle = "#e8eaed"
+        ctx.font = `${3.5 * GAME_SCALE}px Arial`
+      })
 
-    // Horizontal lines (hour separators) and time labels
-    ctx.fillStyle = "#9aa0a6"
-    ctx.font = `${3 * GAME_SCALE}px Arial`
-    ctx.textAlign = "right"
+      // GMT timezone
+      ctx.fillStyle = "#9aa0a6"
+      ctx.font = `${3 * GAME_SCALE}px Arial`
+      ctx.textAlign = "left"
+      ctx.fillText("GMT+05:30", 2.5 * GAME_SCALE, 5 * GAME_SCALE)
 
-    hours.forEach((hour, index) => {
-      const y = CALENDAR_START_Y + index * HOUR_HEIGHT
-
-      // Hour labels
-      ctx.fillText(hour, TIME_COLUMN_WIDTH - 2.5 * GAME_SCALE, y + 3.75 * GAME_SCALE)
-
-      // Horizontal lines
+      // Vertical lines (day separators)
       ctx.strokeStyle = "#3c4043"
-      ctx.beginPath()
-      ctx.moveTo(TIME_COLUMN_WIDTH, y)
-      ctx.lineTo(CANVAS_WIDTH, y)
-      ctx.stroke()
-    })
-  }
+      ctx.lineWidth = 1
+      for (let i = 0; i <= 7; i++) {
+        const x = gameConstants.TIME_COLUMN_WIDTH + i * gameConstants.DAY_WIDTH
+        ctx.beginPath()
+        ctx.moveTo(x, gameConstants.HEADER_HEIGHT)
+        ctx.lineTo(x, gameConstants.CANVAS_HEIGHT - 12 * GAME_SCALE) // Leave space for paddle
+        ctx.stroke()
+      }
+
+      // Horizontal lines (hour separators) and time labels
+      ctx.fillStyle = "#9aa0a6"
+      ctx.font = `${3 * GAME_SCALE}px Arial`
+      ctx.textAlign = "right"
+
+      staticData.hours.forEach((hour, index) => {
+        const y = gameConstants.CALENDAR_START_Y + index * gameConstants.HOUR_HEIGHT
+
+        // Hour labels
+        ctx.fillText(hour, gameConstants.TIME_COLUMN_WIDTH - 2.5 * GAME_SCALE, y + 3.75 * GAME_SCALE)
+
+        // Horizontal lines
+        ctx.strokeStyle = "#3c4043"
+        ctx.beginPath()
+        ctx.moveTo(gameConstants.TIME_COLUMN_WIDTH, y)
+        ctx.lineTo(gameConstants.CANVAS_WIDTH, y)
+        ctx.stroke()
+      })
+    },
+    [gameConstants, staticData, GAME_SCALE],
+  )
 
   // Game loop
   const gameLoop = useCallback(() => {
@@ -425,10 +457,10 @@ export function MeetingBreakerGame() {
       paddle.current.velocity = 0
       paddle.current.targetX = 0
     }
-    if (paddle.current.x >= CANVAS_WIDTH - paddle.current.width) {
-      paddle.current.x = CANVAS_WIDTH - paddle.current.width
+    if (paddle.current.x >= gameConstants.CANVAS_WIDTH - paddle.current.width) {
+      paddle.current.x = gameConstants.CANVAS_WIDTH - paddle.current.width
       paddle.current.velocity = 0
-      paddle.current.targetX = CANVAS_WIDTH - paddle.current.width
+      paddle.current.targetX = gameConstants.CANVAS_WIDTH - paddle.current.width
     }
 
     // Update ball position
@@ -436,10 +468,10 @@ export function MeetingBreakerGame() {
     ball.current.y += ball.current.dy
 
     // Ball collision with walls
-    if (ball.current.x <= ball.current.radius || ball.current.x >= CANVAS_WIDTH - ball.current.radius) {
+    if (ball.current.x <= ball.current.radius || ball.current.x >= gameConstants.CANVAS_WIDTH - ball.current.radius) {
       ball.current.dx = -ball.current.dx
     }
-    if (ball.current.y <= ball.current.radius + HEADER_HEIGHT) {
+    if (ball.current.y <= ball.current.radius + gameConstants.HEADER_HEIGHT) {
       ball.current.dy = -ball.current.dy
     }
 
@@ -502,11 +534,11 @@ export function MeetingBreakerGame() {
     }
 
     // Game over if ball goes below paddle
-    if (ball.current.y > CANVAS_HEIGHT) {
+    if (ball.current.y > gameConstants.CANVAS_HEIGHT) {
       setGameState("menu")
       setScore(0)
-      ball.current.x = CANVAS_WIDTH / 2
-      ball.current.y = CANVAS_HEIGHT - 15 * GAME_SCALE
+      ball.current.x = gameConstants.CANVAS_WIDTH / 2
+      ball.current.y = gameConstants.CANVAS_HEIGHT - 15 * GAME_SCALE
       ball.current.dx = 4 * ballSpeed[0]
       ball.current.dy = -4 * ballSpeed[0]
       return
@@ -601,10 +633,21 @@ export function MeetingBreakerGame() {
     ctx.stroke()
 
     gameLoopRef.current = requestAnimationFrame(gameLoop)
-  }, [gameState, meetings, score, particles, ballSpeed])
+  }, [
+    gameState,
+    meetings,
+    score,
+    particles,
+    ballSpeed,
+    gameConstants,
+    drawCalendarGrid,
+    checkCollision,
+    createExplosion,
+    GAME_SCALE,
+  ])
 
   // Start countdown
-  const startCountdown = () => {
+  const startCountdown = useCallback(() => {
     setGameState("countdown")
     setCountdown(3)
     initializeMeetings()
@@ -623,26 +666,26 @@ export function MeetingBreakerGame() {
         return prev - 1
       })
     }, 1000)
-  }
+  }, [initializeMeetings, ballSpeed])
 
   // Reset game
-  const resetGame = () => {
+  const resetGame = useCallback(() => {
     setGameState("menu")
     setScore(0)
     setCountdown(3)
-    ball.current.x = CANVAS_WIDTH / 2
-    ball.current.y = CANVAS_HEIGHT - 15 * GAME_SCALE
+    ball.current.x = gameConstants.CANVAS_WIDTH / 2
+    ball.current.y = gameConstants.CANVAS_HEIGHT - 15 * GAME_SCALE
     ball.current.dx = 4 * ballSpeed[0]
     ball.current.dy = -4 * ballSpeed[0]
-    paddle.current.x = CANVAS_WIDTH / 2 - PADDLE_WIDTH / 2
+    paddle.current.x = gameConstants.CANVAS_WIDTH / 2 - gameConstants.PADDLE_WIDTH / 2
     paddle.current.velocity = 0
-    paddle.current.targetX = CANVAS_WIDTH / 2 - PADDLE_WIDTH / 2
+    paddle.current.targetX = gameConstants.CANVAS_WIDTH / 2 - gameConstants.PADDLE_WIDTH / 2
     isMouseControlRef.current = false
     setParticles([])
     if (gameLoopRef.current) {
       cancelAnimationFrame(gameLoopRef.current)
     }
-  }
+  }, [gameConstants, ballSpeed, GAME_SCALE])
 
   // Start game loop when playing
   useEffect(() => {
@@ -703,20 +746,20 @@ export function MeetingBreakerGame() {
       ctx.fillStyle = "#1a73e8"
       ctx.font = `${18 * GAME_SCALE}px Arial`
       ctx.textAlign = "center"
-      ctx.fillText(countdown.toString(), CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2)
+      ctx.fillText(countdown.toString(), gameConstants.CANVAS_WIDTH / 2, gameConstants.CANVAS_HEIGHT / 2)
 
       // Countdown background
       ctx.fillStyle = "rgba(32, 33, 36, 0.8)"
       ctx.fillRect(
-        CANVAS_WIDTH / 2 - 15 * GAME_SCALE,
-        CANVAS_HEIGHT / 2 - 15 * GAME_SCALE,
+        gameConstants.CANVAS_WIDTH / 2 - 15 * GAME_SCALE,
+        gameConstants.CANVAS_HEIGHT / 2 - 15 * GAME_SCALE,
         30 * GAME_SCALE,
         20 * GAME_SCALE,
       )
       ctx.fillStyle = "#ffffff"
-      ctx.fillText(countdown.toString(), CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2)
+      ctx.fillText(countdown.toString(), gameConstants.CANVAS_WIDTH / 2, gameConstants.CANVAS_HEIGHT / 2)
     }
-  }, [gameState, countdown, meetings])
+  }, [gameState, countdown, meetings, drawCalendarGrid, gameConstants, GAME_SCALE])
 
   // Draw victory screen
   useEffect(() => {
@@ -731,28 +774,37 @@ export function MeetingBreakerGame() {
 
       // Victory overlay
       ctx.fillStyle = "rgba(32, 33, 36, 0.9)"
-      ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT)
+      ctx.fillRect(0, 0, gameConstants.CANVAS_WIDTH, gameConstants.CANVAS_HEIGHT)
 
       // Graffiti-style victory message
       ctx.fillStyle = "#34a853"
       ctx.font = `bold ${12 * GAME_SCALE}px Arial`
       ctx.textAlign = "center"
-      ctx.fillText("CALENDAR", CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 - 20 * GAME_SCALE)
+      ctx.fillText("CALENDAR", gameConstants.CANVAS_WIDTH / 2, gameConstants.CANVAS_HEIGHT / 2 - 20 * GAME_SCALE)
 
       ctx.fillStyle = "#ea4335"
       ctx.font = `bold ${12 * GAME_SCALE}px Arial`
-      ctx.fillText("CLEARED!", CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 - 5 * GAME_SCALE)
+      ctx.fillText("CLEARED!", gameConstants.CANVAS_WIDTH / 2, gameConstants.CANVAS_HEIGHT / 2 - 5 * GAME_SCALE)
 
       ctx.fillStyle = "#1a73e8"
       ctx.font = `${7 * GAME_SCALE}px Arial`
-      ctx.fillText(`Final Score: ${score}`, CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 + 10 * GAME_SCALE)
+      ctx.fillText(
+        `Final Score: ${score}`,
+        gameConstants.CANVAS_WIDTH / 2,
+        gameConstants.CANVAS_HEIGHT / 2 + 10 * GAME_SCALE,
+      )
 
       ctx.fillStyle = "#fbbc04"
       ctx.font = `${5 * GAME_SCALE}px Arial`
-      ctx.fillText("You are now FREE from meetings! 🎉", CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 + 20 * GAME_SCALE)
+      ctx.fillText(
+        "You are now FREE from meetings! 🎉",
+        gameConstants.CANVAS_WIDTH / 2,
+        gameConstants.CANVAS_HEIGHT / 2 + 20 * GAME_SCALE,
+      )
     }
-  }, [gameState, score])
+  }, [gameState, score, drawCalendarGrid, gameConstants, GAME_SCALE])
 
+  // Draw menu screen
   useEffect(() => {
     if (gameState === "menu") {
       const canvas = canvasRef.current
@@ -763,15 +815,15 @@ export function MeetingBreakerGame() {
 
       drawCalendarGrid(ctx)
     }
-  }, [gameState])
+  }, [gameState, drawCalendarGrid])
 
   return (
     <div className="flex flex-col items-center gap-4 p-4">
       <div className="relative">
         <canvas
           ref={canvasRef}
-          width={CANVAS_WIDTH}
-          height={CANVAS_HEIGHT}
+          width={gameConstants.CANVAS_WIDTH}
+          height={gameConstants.CANVAS_HEIGHT}
           className="rounded-lg cursor-none"
           style={{ cursor: gameState === "playing" ? "none" : "default" }}
         />
