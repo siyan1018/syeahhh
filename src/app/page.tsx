@@ -245,10 +245,11 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
-
+        
         {/* Meeting Breaker Game Section */}
         <section className="px-4 sm:px-6 lg:px-12 py-6 sm:py-12 lg:py-16 max-w-6xl mx-auto h-screen flex flex-col justify-center snap-start snap-always">
           <div className="text-center mb-8">
+            <br /><br /><br />
             <h2 className="text-3xl sm:text-5xl md:text-5xl lg:text-6xl font-bold mb-2 sm:mb-4 font-thin text-left md:text-center">
               <span className="font-thin">Break Free from</span>
               <br className="sm:hidden" />
